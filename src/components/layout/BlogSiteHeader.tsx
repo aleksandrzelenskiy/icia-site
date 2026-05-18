@@ -8,11 +8,11 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const NAV_LINKS = [
-  { href: "/#hero", label: "ГЛАВНАЯ" },
-  { href: "/#about", label: "О ПРОЕКТЕ" },
-  { href: "/#directions", label: "НАПРАВЛЕНИЯ" },
-  { href: "/#geography", label: "ГЕОГРАФИЯ" },
-  { href: "/#platform", label: "ПРИЛОЖЕНИЕ" },
+  { href: "/#association", label: "АССОЦИАЦИЯ" },
+  { href: "/#standards", label: "СТАНДАРТЫ" },
+  { href: "/#platform", label: "ПЛАТФОРМА" },
+  { href: "/#audiences", label: "УЧАСТНИКАМ" },
+  { href: "/#pilot", label: "ПИЛОТ" },
   { href: "/#contact", label: "КОНТАКТЫ" }
 ];
 

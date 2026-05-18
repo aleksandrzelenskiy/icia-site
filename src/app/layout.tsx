@@ -3,9 +3,19 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ICIA — Ассоциация специалистов сотовой связи",
+  metadataBase: new URL("https://icia.pro"),
+  title:
+    "ICIA — ассоциация инсталляторов сотовой связи и операционная платформа для телеком-проектов",
   description:
-    "Платформа ICIA объединяет подрядчиков и инженеров сотовой связи по всей России. Управляйте проектами, контролируйте качество, развивайте команды."
+    "Профессиональная ассоциация организаций, проектировщиков, монтажников и инженеров в сфере строительства, модернизации и обслуживания объектов сотовой связи. Единые стандарты качества и безопасности, прозрачная приемка, поддержка сообщества и цифровая платформа WS ICIA для управления проектами, задачами, документами, оборудованием и фотоотчетами.",
+  openGraph: {
+    title:
+      "ICIA — ассоциация инсталляторов сотовой связи и операционная платформа для телеком-проектов",
+    description:
+      "Профессиональная ассоциация организаций, проектировщиков, монтажников и инженеров в сфере строительства, модернизации и обслуживания объектов сотовой связи.",
+    type: "website",
+    images: ["/hero-parallax.jpg"]
+  }
 };
 
 export default function RootLayout({
@@ -16,7 +26,6 @@ export default function RootLayout({
   return (
     <html lang="ru" className="dark" suppressHydrationWarning>
       <head>
-        <title>ICIA - Industrial Cellular Installers Association</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
