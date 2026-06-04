@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "Miltone";
+  src: url("/fonts/Miltone.otf") format("opentype");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
 :root {
   color-scheme: light;
   --background: #ffffff;
@@ -116,6 +124,12 @@ section {
   );
   -webkit-background-clip: text;
   color: transparent;
+}
+
+.hero-wordmark {
+  font-family: "Miltone", "Open Sans", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-variation-settings: normal;
 }
 
 .light .text-gradient {

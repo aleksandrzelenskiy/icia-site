@@ -128,29 +128,28 @@ const preventImageDragStart = (event: React.DragEvent) => {
 
 const audienceContent = {
   contractor: {
-    title: "Подрядчикам и организациям",
+    title: "Для организаций и подрядчиков",
     description:
-      "Организация ведет проекты, распределяет задачи по объектам, управляет исполнителями, подрядным контуром, приемкой результата, оборудованием и биллингом в одном workspace.",
+      "WS ICIA помогает управлять проектами и исполнителями от постановки задачи до приемки результата. В одном контуре остаются объекты, сроки, ответственные, документы, фотоотчеты, замечания и история согласований.",
     bullets: [
-      "Организации, участники, роли и доступы",
-      "Проекты по регионам и операторам",
-      "Задачи по объектам и БС с прямым назначением или конкурсом",
-      "Фотоотчеты, документы и замечания в едином контуре",
-      "Автоматизированный учет оборудования и контроль расхождений",
-      "Хранилище, интеграции и биллинг по рабочим местам"
+      "Проекты, объекты, задачи, роли и доступы команды",
+      "Назначение исполнителей, отклики и контроль статусов",
+      "Фотоотчеты, документы, замечания и приемка результата",
+      "Аудит оборудования, материалов и привязка к объектам",
+      "Прозрачность по срокам, качеству, оплатам и истории работ"
     ]
   },
   specialist: {
-    title: "Исполнителям",
+    title: "Для исполнителей, проектировщиков и монтажников",
     description:
-      "Монтажники и проектировщики получают назначения, откликаются на доступные задачи, общаются в чате, сдают фотоотчеты и PDF-документацию и видят статус приемки и оплаты.",
+      "Исполнители получают понятный рабочий процесс: задача, объект, материалы, сроки, комментарии, отчетность и сдача результата в одном месте. Выполненные работы формируют подтвержденную историю опыта.",
     bullets: [
-      "Задачи с адресом, координатами и описанием работ",
-      "Отклики на публичные и внутренние задачи",
-      "Фотоотчеты по объекту и пересдача после замечаний",
-      "Загрузка PDF-документов с версионированием",
-      "Чаты, уведомления и история активности",
-      "Рейтинг, специализации, портфолио и Q&A"
+      "Назначенные задачи, доступные публикации и отклики",
+      "Адреса, координаты, вложения, требования и сроки",
+      "Фотоотчеты, документы, версии и исправление замечаний",
+      "Комментарии и уведомления без потери контекста задачи",
+      "Рабочий процесс для проектировщиков, инженеров и монтажников",
+      "Профиль, специализации, выплаты и подтвержденный опыт"
     ]
   }
 };
@@ -178,122 +177,90 @@ const platformPresentationSlides: PresentationSlide[] = [
     id: 1,
     eyebrow: "WS ICIA",
     title:
-      "Операционная платформа для телеком-заказчика, подрядной организации и сети исполнителей",
-    subtitle: "От проекта и задачи по БС до приемки, оплаты в одной системе",
+      "Цифровая среда для участников ассоциации",
+    subtitle: "WS ICIA помогает вести проекты, задачи, документы и коммуникации в одном месте",
     layout: "hero",
     note:
-      "WS ICIA собирает в одном контуре организацию, проекты, задачи по объектам, исполнителей, приемку результата, коммуникации, интеграции и monetization layer."
+      "WS ICIA поддерживает ежедневную работу участников ассоциации: проекты, история задач, документы, фотоотчеты и подтвержденный опыт."
   },
   {
     id: 2,
-    title: "Какую проблему решает платформа",
-    subtitle: "Типичные сложности в распределенной телеком-операционке",
+    title: "Зачем участникам нужна общая рабочая среда",
+    subtitle: "Типичные сложности, когда проектная работа разбросана по чатам, таблицам и папкам",
     bullets: [
-      "Проекты, задачи, акты, фото и документы живут в разных таблицах, чатах и папках",
-      "Сроки, статусы и замечания требуют ручной координации менеджера",
-      "Исполнители, проектировщики и внешние подрядчики работают в разрозненной среде",
-      "Нет единой привязки результата к объекту, БС, географии и истории событий",
-      "Руководству сложно видеть реальную загрузку, качество, usage и стоимость контура"
+      "История работ и замечаний теряется между почтой, чатами и папками",
+      "Специалистам и подрядчикам трудно показать подтвержденный опыт по проектам",
+      "Документы, фотоотчеты и согласования живут в разных местах",
+      "Заказчику и подрядчику сложнее видеть единый статус результата",
+      "Надежные связи между участниками рынка формируются медленнее"
     ],
     layout: "list",
     note:
-      "Когда процесс разорван между полевыми работами, документами, чатом и файлами, компания теряет скорость, прозрачность и управляемость."
+      "Когда рабочий процесс разорван, страдают прозрачность, доверие и накопление подтвержденного опыта."
   },
   {
     id: 3,
-    title: "Что дает WS ICIA",
-    subtitle: "Единая рабочая среда и основные продуктовые слои",
+    title: "Что дает WS ICIA участникам ассоциации",
+    subtitle: "Основные возможности рабочей среды",
     bullets: [
-      "B2B workspace организации: участники, роли, заявки, приглашения, аудит",
-      "Проекты по регионам, операторам и типам работ",
-      "Задачи по объектам и БС с дедлайнами, приоритетами и составом работ",
-      "Фотоотчеты и документальное согласование как управляемый процесс",
-      "Работа с внутренним и внешним контуром исполнителей",
-      "Встроенный messenger, события, комментарии и уведомления",
-      "Интеграции, webhooks, storage provider и контроль использования",
-      "Биллинг по рабочим местам, хранишище и дополнительным возможностям"
+      "Проекты, роли участников и рабочие пространства организаций",
+      "Задачи по объектам и базовым станциям со сроками и статусами",
+      "Фотоотчеты, документы и приемка без потери контекста",
+      "Профили специалистов, команд и организаций",
+      "Комментарии, события и уведомления внутри проекта",
+      "Учет оборудования и материалов по задачам",
+      "История выполненных работ и взаимодействий",
+      "Единая цифровая среда вместо набора разрозненных инструментов"
     ],
     layout: "feature-list",
     note:
-      "Платформа заменяет набор разрозненных инструментов единым операционным контуром для телеком-заказчика и подрядной сети."
+      "WS ICIA делает проектную среду понятнее и помогает участникам ассоциации работать прозрачнее."
   },
   {
     id: 4,
-    title: "Как устроен процесс работы",
-    subtitle: "Сквозной сценарий для организации",
+    title: "Как выглядит работа внутри WS ICIA",
+    subtitle: "Простой сквозной сценарий для организации, подрядчика и исполнителя",
     layout: "stepper",
     steps: [
-      "Организация создает workspace и проект",
-      "Внутри проекта формируются задачи по объектам и БС",
-      "Исполнитель назначается напрямую, через внутренний конкурс или marketplace",
-      "Выполнение контролируется по статусам, событиям и комментариям",
-      "Результат сдается через фотоотчет и или PDF-документы",
-      "Ответственный проверяет результат и оставляет замечания",
-      "Исполнитель исправляет и повторно сдает материалы без потери истории",
-      "После согласования фиксируются закрытие задачи и платежный статус"
+      "Организация или команда создает проект и подключает участников",
+      "По объектам формируются задачи, сроки и ответственные",
+      "Исполнитель получает задачу и работает с материалами в системе",
+      "Результат сдается через фотоотчет или документы",
+      "Замечания и согласование ведутся внутри проекта",
+      "После приемки работа остается в цифровой истории участника"
     ],
     note:
-      "Весь цикл проходит внутри одной системы: от постановки задачи до приемки и фиксации статуса оплаты."
+      "Так формируется не только удобный процесс, но и подтвержденная история выполненных работ."
   },
   {
     id: 5,
-    title: "Работа с исполнителями и подрядчиками",
-    subtitle: "Три канала распределения работ",
+    title: "Работа с участниками и командами",
+    subtitle: "Гибкая модель взаимодействия внутри ассоциации",
     bullets: [
-      "Direct: прямое назначение исполнителя или проектировщика",
-      "Internal open: внутренний конкурс внутри своей организации",
-      "Public marketplace: публикация задач для внешних подрядчиков",
-      "Отклики с бюджетом, ETA и cover message в одном окне",
-      "Учет специализаций, региона, рейтинга и истории работ"
-    ],
-    layout: "list",
-    note:
-      "WS ICIA позволяет без смены инструмента работать и с внутренней командой, и с внешними подрядчиками."
-  },
-  {
-    id: 6,
-    title: "Контроль результата",
-    subtitle: "Фотоотчеты и PDF-документы как управляемый процесс",
-    bullets: [
-      "Фотоотчет по baseId и точке с привязкой к задаче",
-      "Проверка, замечания, исправления и пересдача без потери контекста",
-      "PDF-документы с версиями, issue list и published/current files",
-      "История замечаний, изменений и решений по согласованию",
-      "Централизованное хранение материалов внутри проектного контура"
+      "Назначение специалистов и подрядчиков по ролям и задачам",
+      "Подключение внутренних и внешних участников в одном проекте",
+      "Учет специализаций, региона, рейтинга и подтвержденного опыта",
+      "История взаимодействий между командами и организациями",
+      "Прозрачный выбор исполнителей по реальным результатам"
     ],
     layout: "feature-list",
     note:
-      "Приемка становится прозрачной и управляемой, а не привязанной к почте, чатам и локальным папкам."
+      "Рабочая среда помогает участникам ассоциации быстрее находить друг друга и работать без лишних разрывов."
   },
   {
-    id: 7,
-    title: "Операционный слой подрядной организации",
-    subtitle: "Не только задачи, но и управление ресурсами",
+    id: 6,
+    title: "Контроль результата и документов",
+    subtitle: "Фотоотчеты, приемка и материалы проекта в одном контуре",
     bullets: [
-      "Автоматизированный учет оборудования по проекту, оператору и региону",
-      "Импорт номенклатуры и сопоставление позиций с задачами",
-      "Статусы резерва, монтажа, возврата, утилизации и расхождений",
-      "Контроль мест, хранилища, испорльзования и лимитов организации",
-      "Интеграции и webhooks (в разработке)",
-      "Аудит событий, история действий и enterprise-прозрачность"
+      "Фотоотчеты с привязкой к задаче и объекту",
+      "Замечания, исправления и повторная сдача без потери истории",
+      "Документы с версиями и понятным статусом согласования",
+      "Централизованное хранение материалов проекта",
+      "Прозрачная история решений по приемке"
     ],
-    layout: "split-list",
+    layout: "feature-list",
     note:
-      "Главная ценность для подрядной организации в том, что платформа связывает людей, задачи, оборудование, файлы и деньги в одном контуре."
-  },
-  {
-    id: 8,
-    title: "Модель монетизации и запуск",
-    subtitle: "Seat + storage + advanced controls",
-    steps: [
-      "Запустите 1-2 тестовых проекта внутри организации",
-      "Подключите менеджеров, исполнителей и внешний подрядный контур",
-      "Проверьте на реальных задачах приемку, документы, оборудование и коммуникации",
-      "Оцените usage, storage и эффект до масштабирования на весь операционный контур"
-    ],
-    layout: "stepper",
-    note:
-      "Продуктово оправданная модель здесь строится не вокруг абстрактного task management, а вокруг рабочих мест, storage и advanced controls для реальной телеком-операционки."
+      "Приемка становится понятнее для всех участников проекта и остается частью общей профессиональной истории."
   }
 ];
 
@@ -1017,10 +984,15 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <Head>
-        <title>WS ICIA — операционная платформа для телеком-заказчика, подрядчика и исполнителей</title>
+        <title>ICIA — ассоциация инсталляторов связи</title>
         <meta
           name="description"
-          content="WS ICIA — операционная платформа для телеком-инфраструктуры: организации, проекты, задачи по объектам и БС, исполнители, фотоотчеты, документы, оборудование, интеграции, storage и биллинг."
+          content="ICIA объединяет специалистов, подрядчиков и организации рынка связи. Ассоциация помогает развивать стандарты, подтверждать опыт, находить партнеров и работать в цифровой среде WS ICIA."
+        />
+        <meta property="og:title" content="ICIA — ассоциация инсталляторов связи" />
+        <meta
+          property="og:description"
+          content="Профессиональное сообщество для специалистов, подрядчиков и организаций, участвующих в строительстве, модернизации и обслуживании сетей связи."
         />
       </Head>
 
@@ -1040,10 +1012,18 @@ export default function Home() {
             />
           </a>
           <nav className="hidden items-center gap-6 text-sm font-semibold text-[var(--appbar-text)]/80 min-[900px]:flex">
-            <a href="/#about" className="transition hover:text-foreground">О ПРОЕКТЕ</a>
+            <a href="/#about" className="transition hover:text-foreground">О ICIA</a>
+            <a href="/#mission" className="transition hover:text-foreground">МАНИФЕСТ</a>
+            <a href="/#platform" className="transition hover:text-foreground">WS ICIA</a>
             <a href="/#geography" className="transition hover:text-foreground">ГЕОГРАФИЯ</a>
-            <a href="/#platform" className="transition hover:text-foreground">ПЛАТФОРМА</a>
-            <a href="/#contact" className="transition hover:text-foreground">КОНТАКТЫ</a>
+            <a
+              href="https://ws.icia.pro/"
+              target="_blank"
+              rel="noreferrer"
+              className="transition hover:text-foreground"
+            >
+              ВОЙТИ
+            </a>
           </nav>
           <div className="flex items-center gap-3">
             <Button variant="ghost" onClick={toggleTheme} aria-label="Сменить тему">
@@ -1111,10 +1091,18 @@ export default function Home() {
                 </Button>
               </div>
               <div className="mt-6 flex flex-col gap-4 text-base font-semibold text-foreground">
-                <a href="/#about" onClick={() => setMenuOpen(false)}>О ПЛАТФОРМЕ</a>
+                <a href="/#about" onClick={() => setMenuOpen(false)}>О ICIA</a>
+                <a href="/#mission" onClick={() => setMenuOpen(false)}>Манифест</a>
+                <a href="/#platform" onClick={() => setMenuOpen(false)}>WS ICIA</a>
                 <a href="/#geography" onClick={() => setMenuOpen(false)}>ГЕОГРАФИЯ</a>
-                <a href="/#platform" onClick={() => setMenuOpen(false)}>ПЛАТФОРМА</a>
-                <a href="/#contact" onClick={() => setMenuOpen(false)}>КОНТАКТЫ</a>
+                <a
+                  href="https://ws.icia.pro/"
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Войти
+                </a>
               </div>
               <div className="mt-6">
                 <Button asChild size="lg" className="w-full">
@@ -1155,47 +1143,58 @@ export default function Home() {
                 onContextMenu={preventImageContextMenu}
                 onDragStart={preventImageDragStart}
               />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.74),rgba(255,255,255,0.44)_46%,rgba(255,255,255,0.16)),radial-gradient(circle_at_18%_22%,rgba(255,255,255,0.22),transparent_34%),linear-gradient(90deg,rgba(15,23,42,0.08),rgba(15,23,42,0.02))] dark:bg-[linear-gradient(180deg,rgba(2,6,10,0.84),rgba(4,9,14,0.66)_48%,rgba(6,12,18,0.38)),radial-gradient(circle_at_18%_22%,rgba(6,12,20,0.42),transparent_38%),linear-gradient(90deg,rgba(1,4,10,0.34),rgba(1,4,10,0.14))]" />
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(14,165,233,0.14),transparent_38%)] dark:bg-[radial-gradient(circle_at_center,rgba(14,165,233,0.16),transparent_40%)]" />
-              <div className="absolute inset-0 bg-hero-radial opacity-24 dark:opacity-56" />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.62),rgba(2,6,23,0.32)_42%,rgba(2,6,23,0.72)),radial-gradient(circle_at_center,rgba(2,6,23,0.06),rgba(2,6,23,0.58)_72%),linear-gradient(90deg,rgba(2,6,23,0.38),transparent_28%,transparent_72%,rgba(2,6,23,0.38))]" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.18),transparent_46%)] dark:bg-[radial-gradient(circle_at_center,rgba(14,165,233,0.16),transparent_46%)]" />
+              <div className="absolute inset-0 bg-hero-radial opacity-36 dark:opacity-48" />
             </div>
           </motion.div>
         </div>
 
         <div className="relative z-10 flex min-h-[calc(100vh-7rem)] w-full items-center">
-          <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-center gap-10 px-6 text-center">
+          <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-center gap-10 px-6 text-center">
             <motion.div
-              className="flex flex-col items-center gap-8"
+              className="flex flex-col items-center gap-7 text-white"
               initial="hidden"
               animate="show"
               variants={stagger}
             >
               <motion.p
-                className="text-sm uppercase tracking-[0.2em] text-mutedForeground"
+                className="text-sm font-bold uppercase tracking-[0.36em] text-white/90 drop-shadow-[0_8px_22px_rgba(0,0,0,0.38)] sm:text-base md:text-lg"
                 variants={fadeUp}
               >
-                Industrial Cellular Installers Association
+                Ассоциация специалистов связи
               </motion.p>
               <motion.h1
-                className="text-4xl font-semibold leading-tight text-foreground sm:text-6xl lg:text-7xl"
+                className="hero-wordmark text-center text-[clamp(6.25rem,20vw,16rem)] font-bold uppercase leading-[0.76] text-white drop-shadow-[0_18px_50px_rgba(0,0,0,0.45)]"
                 variants={fadeUp}
-              ><span className="text-gradient">Операционная платформа для телеком-заказчика, подрядчика и исполнителей</span>
+              ><span className="inline-block tracking-[0.12em] [margin-right:-0.12em]">ICIA</span>
               </motion.h1>
               <motion.p
-                className="max-w-2xl text-lg text-black dark:text-mutedForeground"
+                className="max-w-2xl text-base font-medium leading-relaxed text-white/88 drop-shadow-[0_8px_24px_rgba(0,0,0,0.42)] sm:text-xl"
                 variants={fadeUp}
               >
-                Единая платформа для организаций, проектов, задач по БС,
-                исполнителей, фотоотчетов, документов, учета оборудования,
-                коммуникаций в контуре строительства и эксплуатации
-                объектов связи.
+                International Cellular Installers Association объединяет специалистов,
+                подрядчиков и организации, которые строят и обслуживают сети связи.
               </motion.p>
               <motion.div variants={fadeUp}>
                 <div className="flex flex-col items-center gap-3 sm:flex-row">
                   <Button asChild size="xl">
-                    <a href="/#about">Подробнее<ArrowUpRight className="h-4 w-4" /></a>
+                    <a href="https://ws.icia.pro/" target="_blank" rel="noreferrer">
+                      Присоединиться к ICIA<ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </Button>
+                  <Button
+                    asChild
+                    size="xl"
+                    variant="ghost"
+                    className="text-white hover:bg-white/12 hover:text-white"
+                  >
+                    <a href="/#about">Узнать больше</a>
                   </Button>
                 </div>
+                <p className="mt-4 text-sm font-medium uppercase tracking-[0.22em] text-white/65">
+                  Standards. Safety. Experience.
+                </p>
               </motion.div>
             </motion.div>
           </div>
@@ -1210,48 +1209,50 @@ export default function Home() {
         variants={stagger}
       >
         <motion.div className="space-y-6" variants={fadeUp}>
-          <p className="text-sm uppercase tracking-[0.2em] text-mutedForeground">
+          <p className="text-sm uppercase tracking-[0.2em] text-slate-600 dark:text-mutedForeground">
             О проекте
           </p>
           <h2 className="text-3xl font-semibold leading-tight sm:text-4xl">
-            Что это?
+            ICIA объединяет специалистов, которые строят и обслуживают сети связи.
           </h2>
           <div className="space-y-4 text-base sm:text-lg lg:text-xl text-mutedForeground">
             <p>
-              ICIA — Industrial Cellular Installers Association. Платформа развивается
-              на базе отраслевой экспертизы и реального опыта строительства,
-              модернизации и обслуживания объектов связи участниками проекта.
+              Мы объединены вниманием к качеству работ, профессиональному росту,
+              честной репутации и понятным правилам взаимодействия на проектах.
             </p>
             <p>
-              WS ICIA (Workspace) — это операционная цифровая платформа для
-              телеком-инфраструктуры. В центре модели лежат организации, проекты,
-              задачи по объектам и БС, исполнители, фотоотчеты, документы,
-              внутренний и внешний контур распределения работ, коммуникации, сервисы геолокации.
+              Для ICIA важны не только сроки и документы, но и безопасность работ:
+              на объектах связи профессионализм начинается с ответственности за людей,
+              оборудование и результат.
+            </p>
+            <p>
+              Ассоциация помогает участникам развивать квалификацию,
+              работать по общим стандартам и находить надежных партнеров в отрасли.
             </p>
           </div>
           <Button asChild size="lg">
-            <a href="/#platform">
-              Посмотреть возможности
+            <a href="/#mission">
+              Манифест ICIA
             </a>
           </Button>
         </motion.div>
         <motion.div className="space-y-4" variants={fadeUp}>
           {[
             {
-              title: "One Workspace",
-              text: "Организация, проекты, задачи, исполнители, отчеты, документы и платежный контур работают в одной цифровой системе."
+              title: "Сообщество",
+              text: "Специалисты, подрядчики, проектировщики, инженеры и заказчики в одном профессиональном круге."
             },
             {
-              title: "Операционная модель",
-              text: "Платформа связывает объект, БС, географию, исполнителя, оборудование и статус приемки без разрыва между этапами."
+              title: "Стандарты",
+              text: "Единые подходы к качеству, отчетности, документации и приемке работ."
             },
             {
-              title: "Операционный контроль",
-              text: "Статусы, сроки, замечания, история действий, storage usage и доступы собираются в управляемом B2B workspace."
+              title: "Обучение",
+              text: "Профессиональные образовательные программы и поддержка начинающих и развивающихся специалистов."
             },
             {
-              title: "Подрядная сеть и исполнители",
-              text: "Организация может работать с внутренними исполнителями, внешними подрядчиками, marketplace и внутренними конкурсами."
+              title: "Репутация",
+              text: "Профиль, специализации и история выполненных задач помогают рынку видеть реальный опыт."
             }
           ].map((item) => (
             <div
@@ -1267,7 +1268,7 @@ export default function Home() {
       <motion.section
         id="mission"
         ref={missionRef}
-        className="relative flex h-screen w-full items-center justify-center overflow-hidden"
+        className="relative flex min-h-[82vh] w-full items-center justify-center overflow-hidden py-24"
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.3 }}
@@ -1282,7 +1283,7 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-black/40" />
         <motion.div
-          className="relative mx-auto w-full max-w-3xl rounded-2xl px-8 py-16 text-center glass bg-white/3 dark:bg-white/3"
+            className="relative mx-auto w-full max-w-3xl rounded-2xl px-8 py-12 text-center glass bg-white/72 text-slate-950 dark:bg-white/3 dark:text-foreground"
           style={{
             backdropFilter: "blur(3px) saturate(165%)",
             WebkitBackdropFilter: "blur(3px) saturate(165%)"
@@ -1291,64 +1292,39 @@ export default function Home() {
         >
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.16),transparent_65%)]" />
           <p className="text-sm uppercase tracking-[0.2em] text-mutedForeground">
-            Экосистема ICIA
+            Манифест ICIA
           </p>
           <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">
-            WS ICIA — Workspace
-            <span className="text-gradient"> Industrial Cellular Installers Association.</span>
+            Связь строят профессионалы. ICIA — ассоциация специалистов связи.
           </h2>
-          <p className="mt-4 text-base text-mutedForeground">
-            WS ICIA становится рабочим инструментом экосистемы ICIA: для задач по
-            объектам и БС, координации между ролями, контроля качества,
-            документального контура, учета оборудования и масштабирования
-            подрядной модели в телеком-проектах.
+              <p className="mt-4 text-base text-slate-600 dark:text-mutedForeground">
+            Мы объединяем специалистов, подрядчиков и телеком-компании, которые хотят работать качественно и безопасно,
+            по понятным правилам, подтверждать опыт делом, развивать рынок связи и профессионально рости вместе с единомышленниками.
           </p>
-        </motion.div>
-      </motion.section>
-      <motion.section
-        className="mx-auto w-full max-w-6xl px-6 py-24"
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={stagger}
-      >
-        <motion.div className="flex flex-col gap-4" variants={fadeUp}>
-          <p className="text-sm uppercase tracking-[0.2em] text-mutedForeground">
-            Модель платформы
-          </p>
-          <h2 className="text-3xl font-semibold sm:text-4xl">
-            Не task manager, а операционная система для телеком-проектов
-          </h2>
-          <p className="max-w-4xl text-mutedForeground">
-            WS ICIA описывает полный рабочий контур: от создания организации и проекта
-            до распределения задач, приемки результата, учета оборудования,
-            хранения материалов и биллинга по фактическому использованию.
-          </p>
-        </motion.div>
-        <motion.div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4" variants={stagger}>
-          {[
-            {
-              title: "Организация и workspace",
-              text: "Участники, распределение ролей, приглашения, аудит, хранилище и рабочие места."
-            },
-            {
-              title: "Проекты и задачи",
-              text: "Проекты по регионам и операторам, задачи по объектам и БС, автоматизируемые статусы, сроки, приоритеты, события и комментарии."
-            },
-            {
-              title: "Приемка и документы",
-              text: "Фотоотчеты по точкам, PDF-согласование, замечания, версии, пересдача и итоговая приемка без потери истории."
-            },
-            {
-              title: "Ресурсы и монетизация",
-              text: "Оборудование, хранишище, интеграции, финансовая аналитика, биллинг по местам и прочий фукнкционал для зрелого B2B-контура."
-            }
-          ].map((item) => (
-            <motion.div key={item.title} className="glass rounded-2xl p-5" variants={fadeUp}>
-              <p className="text-lg font-semibold">{item.title}</p>
-              <p className="mt-2 text-sm text-mutedForeground">{item.text}</p>
-            </motion.div>
-          ))}
+          <ul className="mt-6 grid gap-3 text-left text-sm text-slate-700 dark:text-white/85 sm:grid-cols-3">
+            {[
+              "Больше доверия между участниками отрасли.",
+              "Больше порядка в работах и приемке.",
+              "Больше возможностей для сильных специалистов."
+            ].map((item) => (
+              <li
+                key={item}
+                className="rounded-2xl border border-slate-900/10 bg-white/45 px-4 py-3 shadow-sm dark:border-white/10 dark:bg-white/5"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Button asChild size="lg">
+              <a href="https://ws.icia.pro/" target="_blank" rel="noreferrer">
+                Присоединиться к ICIA
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="ghost">
+              <a href="/#platform">Что такое WS ICIA</a>
+            </Button>
+          </div>
         </motion.div>
       </motion.section>
       <motion.section
@@ -1361,13 +1337,13 @@ export default function Home() {
       >
         <motion.div className="space-y-6" variants={fadeUp}>
           <p className="text-sm uppercase tracking-[0.2em] text-mutedForeground">
-            География
+            География участников ICIA
           </p>
           <h2 className="text-3xl font-semibold sm:text-4xl">
-            WS ICIA создается как платформа для глобального рынка телеком-задач
+            ICIA объединяет специалистов связи из разных регионов.
           </h2>
           <p className="text-mutedForeground">
-            Уже сегодня к проекту присоеденись организации и специалисты из разных регионов России. Мы будем рады видеть Вас среди участников проекта!
+            Участники ассоциации могут находить партнеров, формировать команды, обмениваться опытом и вести проекты независимо от региона работы.
           </p>
         </motion.div>
         <motion.div className="relative mt-10 -mx-6 sm:mx-0" variants={fadeUp}>
@@ -1385,30 +1361,59 @@ export default function Home() {
       >
         <motion.div className="flex flex-col gap-4" variants={fadeUp}>
           <p className="text-sm uppercase tracking-[0.2em] text-mutedForeground">
-            Платформа
+            WS ICIA
           </p>
-          <div className="flex flex-wrap items-center justify-between gap-6">
-            <h2 className="text-3xl font-semibold sm:text-4xl">
-              WS ICIA для организаций, подрядчиков и исполнителей
-            </h2>
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
-              <div className="flex items-stretch gap-2 rounded-2xl border border-black/5 bg-white/70 p-2 sm:items-center sm:gap-3 dark:border-white/10 dark:bg-white/5">
-                <Button
-                  variant={audience === "contractor" ? "default" : "ghost"}
-                  onClick={() => setAudience("contractor")}
-                  className="h-auto min-w-0 flex-1 basis-0 whitespace-normal px-3 py-2 text-center leading-tight sm:flex-none sm:basis-auto sm:whitespace-nowrap"
-                >
-                  Для организации
-                </Button>
-                <Button
-                  variant={audience === "specialist" ? "default" : "ghost"}
-                  onClick={() => setAudience("specialist")}
-                  className="h-auto min-w-0 flex-1 basis-0 whitespace-normal px-3 py-2 text-center leading-tight sm:flex-none sm:basis-auto sm:whitespace-nowrap"
-                >
-                  Для исполнителя
-                </Button>
-              </div>
-            </div>
+          <h2 className="text-3xl font-semibold sm:text-4xl">
+            WS ICIA — рабочая платформа для проектов, задач и приемки
+          </h2>
+          <p className="max-w-4xl text-mutedForeground">
+            Платформа объединяет проекты, задачи, объекты, документы, фотоотчеты,
+            исполнителей, коммуникации и приемку результата в одном контуре.
+            Меньше хаоса в чатах, таблицах и папках — больше прозрачности по статусам,
+            ответственности, качеству и истории выполненных работ.
+          </p>
+        </motion.div>
+        <motion.div className="mt-8 grid gap-3 md:grid-cols-3" variants={stagger}>
+          {[
+            {
+              title: "Единый процесс",
+              text: "Проект, задача, объект, материалы, комментарии и результат связаны между собой."
+            },
+            {
+              title: "Контроль результата",
+              text: "Статусы, замечания, исправления и согласования фиксируются в рабочей истории."
+            },
+            {
+              title: "Подтвержденный опыт",
+              text: "Выполненные задачи помогают специалистам и командам показывать реальную практику."
+            }
+          ].map((item) => (
+            <motion.div
+              key={item.title}
+              className="rounded-2xl border border-black/5 bg-white/65 p-5 dark:border-white/10 dark:bg-white/5"
+              variants={fadeUp}
+            >
+              <p className="font-semibold">{item.title}</p>
+              <p className="mt-2 text-sm text-mutedForeground">{item.text}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+        <motion.div className="mt-8 flex justify-center" variants={fadeUp}>
+          <div className="flex w-full max-w-2xl items-stretch gap-2 rounded-[2rem] border border-black/5 bg-white/80 p-2 shadow-sm sm:items-center sm:gap-3 dark:border-white/10 dark:bg-white/5">
+            <Button
+              variant={audience === "contractor" ? "default" : "ghost"}
+              onClick={() => setAudience("contractor")}
+              className="h-auto min-w-0 flex-1 basis-0 whitespace-normal rounded-[1.5rem] px-4 py-3 text-center text-base leading-tight sm:text-lg"
+            >
+              Для организаций
+            </Button>
+            <Button
+              variant={audience === "specialist" ? "default" : "ghost"}
+              onClick={() => setAudience("specialist")}
+              className="h-auto min-w-0 flex-1 basis-0 whitespace-normal rounded-[1.5rem] px-4 py-3 text-center text-base leading-tight sm:text-lg"
+            >
+              Для исполнителей
+            </Button>
           </div>
         </motion.div>
         <motion.div
@@ -1431,60 +1436,25 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              {audience === "contractor" ? (
+                <Button asChild size="lg">
+                  <a href="https://ws.icia.pro/" target="_blank" rel="noreferrer">
+                    Начать<ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </Button>
+              ) : (
+                <Button asChild size="lg">
+                  <a href="https://ws.icia.pro/" target="_blank" rel="noreferrer">
+                    Войти<ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </Button>
+              )}
+              <Button asChild size="lg" variant="ghost">
+                <a href="/#contact">Задать вопрос</a>
+              </Button>
+            </div>
 
-            {audience === "specialist" && (
-              <div className="mt-8 border-t border-black/10 pt-6 dark:border-white/10">
-                <p className="text-lg font-semibold">Монтажникам и проектировщикам</p>
-                <p className="mt-3 text-sm text-mutedForeground">
-                  Исполнитель работает в понятном производственном контуре: получает
-                  задачу, общается с менеджером, сдает фото и документы, получает
-                  замечания и видит подтверждение оплаты по выполненным работам.
-                </p>
-                <ul className="mt-6 space-y-3 text-sm text-mutedForeground">
-                  {[
-                    "Назначения и отклики по специализации и региону",
-                    "Задачи сразу с исходными данными и координатами",
-                    "Сдача фотоотчетов и PDF-документов в системе",
-                    "Отслеживание замечаний, статусов согласования и оплаты",
-                    "Коммуникация в чате без потери проектного контекста",
-                    "Q&A: ответы коллег и экспертов по сложным кейсам"
-                  ].map((item) => (
-                    <li key={item} className="flex items-center gap-2">
-                      <ChevronRight className="h-4 w-4 text-primary" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {audience === "contractor" && (
-              <div className="mt-8 border-t border-black/10 pt-6 dark:border-white/10">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveSlideIndex(0);
-                    setIsPresentationOpen(true);
-                  }}
-                  className="group relative w-full overflow-hidden rounded-[1.5rem] border border-sky-300/45 bg-[linear-gradient(135deg,rgba(255,255,255,0.96),rgba(219,234,254,0.92)_45%,rgba(191,219,254,0.95)_100%)] p-4 text-left shadow-[0_24px_60px_rgba(37,99,235,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_30px_80px_rgba(37,99,235,0.24)] dark:border-sky-400/20 dark:bg-[linear-gradient(135deg,rgba(14,25,44,0.98),rgba(16,57,110,0.86)_55%,rgba(10,132,255,0.42)_100%)]"
-                >
-                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.9),transparent_32%),radial-gradient(circle_at_bottom_left,rgba(59,130,246,0.22),transparent_45%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(125,211,252,0.18),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(59,130,246,0.2),transparent_45%)]" />
-                  <div className="relative flex items-center justify-between gap-4">
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-sky-700 dark:text-sky-200/80">
-                        WS ICIA
-                      </p>
-                      <p className="mt-2 max-w-sm text-base font-semibold leading-6 text-slate-950 dark:text-white">
-                        Подробнее о платформе
-                      </p>
-                    </div>
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-950 text-white transition group-hover:scale-105 dark:bg-white dark:text-slate-950">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </div>
-                  </div>
-                </button>
-              </div>
-            )}
           </motion.div>
           <motion.div
             className="relative flex items-center justify-center"
@@ -1614,726 +1584,6 @@ export default function Home() {
       </motion.section>
 
       <motion.section
-        className="mx-auto w-full max-w-6xl px-6 py-20"
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={stagger}
-      >
-        <motion.div className="space-y-6" variants={fadeUp}>
-          <p className="text-sm uppercase tracking-[0.2em] text-mutedForeground">
-            Сквозной процесс
-          </p>
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-            От постановки задачи до приемки и оплаты без разрыва между этапами
-          </h2>
-          <p className="max-w-4xl text-mutedForeground">
-            Платформа закрывает не только управление задачей, но и контур
-            распределения работ, сдачи результата, документального согласования,
-            коммуникаций и платежного статуса.
-          </p>
-        </motion.div>
-        <motion.div className="mt-10 grid gap-4 lg:grid-cols-3" variants={stagger}>
-          {[
-            {
-              title: "1. Организация запускает проект",
-              text: "Создает workspace, проект, назначает менеджеров, настраивает структуру работ и подключает команду."
-            },
-            {
-              title: "2. Задача создается по объекту или БС",
-              text: "Указываются адрес, координаты, тип работ, сроки, приоритет, состав работ, вложения и платежный контур."
-            },
-            {
-              title: "3. Работа распределяется",
-              text: "Исполнитель назначается напрямую, через внутренний конкурс организации или через публичную биржу для внешнего контура."
-            },
-            {
-              title: "4. Исполнитель выполняет задачу",
-              text: "Монтажник или проектировщик получает исходные данные, общается в чате и загружает материалы по результату."
-            },
-            {
-              title: "5. Результат проходит приемку",
-              text: "Фотоотчеты и документы проверяются, возвращаются на исправление или согласуются с полной историей замечаний."
-            },
-            {
-              title: "6. Фиксируются ресурсы и деньги",
-              text: "Организация видит оборудование, статус оплаты по задаче и общую управляемую картину по проекту."
-            }
-          ].map((item) => (
-            <motion.div key={item.title} className="glass rounded-2xl p-5" variants={fadeUp}>
-              <p className="text-lg font-semibold">{item.title}</p>
-              <p className="mt-2 text-sm text-mutedForeground">{item.text}</p>
-            </motion.div>
-          ))}
-        </motion.div>
-      </motion.section>
-
-      <AnimatePresence>
-        {isPresentationOpen && (
-          <motion.div
-            className="fixed inset-0 z-[80] overflow-y-auto bg-[rgba(240,244,251,0.72)] px-4 py-4 backdrop-blur-2xl dark:bg-[rgba(4,8,18,0.82)] sm:px-6 sm:py-6"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <motion.button
-              type="button"
-              className="absolute inset-0"
-              onClick={() => setIsPresentationOpen(false)}
-              aria-label="Закрыть презентацию"
-            />
-            <motion.div
-              className="relative mx-auto my-8 flex w-full max-w-7xl flex-col overflow-hidden rounded-[2rem] border border-white/60 bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(243,247,252,0.92))] shadow-[0_32px_120px_rgba(15,23,42,0.24)] dark:border-white/10 dark:bg-[linear-gradient(180deg,rgba(9,14,24,0.96),rgba(10,17,30,0.92))]"
-              initial={{ y: 24, opacity: 0, scale: 0.985 }}
-              animate={{ y: 0, opacity: 1, scale: 1 }}
-              exit={{ y: 20, opacity: 0, scale: 0.985 }}
-              transition={{ duration: 0.28, ease: "easeOut" }}
-            >
-              <div className="relative overflow-hidden border-b border-black/5 px-5 py-4 dark:border-white/10 sm:px-8">
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.18),transparent_30%),radial-gradient(circle_at_top_right,rgba(14,165,233,0.14),transparent_28%)]" />
-                <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.28em] text-mutedForeground">
-                      WS ICIA Presentation
-                    </p>
-                    <p className="mt-2 text-lg font-semibold text-foreground sm:text-xl">
-                      Операционная платформа для управления задачами
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="rounded-full border border-black/5 bg-white/70 px-4 py-2 text-xs font-semibold text-mutedForeground dark:border-white/10 dark:bg-white/5">
-                      Слайд {activeSlide.id} / {platformPresentationSlides.length}
-                    </div>
-                    <Button
-                      variant="ghost"
-                      onClick={() => setIsPresentationOpen(false)}
-                      className="h-11 w-11 rounded-full p-0"
-                      aria-label="Закрыть презентацию"
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="relative lg:pr-[340px]">
-                <div
-                  ref={presentationContentRef}
-                  className="relative flex flex-col justify-between overflow-hidden px-5 py-6 sm:px-8 sm:py-8"
-                >
-                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(37,99,235,0.12),transparent_26%),radial-gradient(circle_at_85%_16%,rgba(56,189,248,0.14),transparent_22%),linear-gradient(180deg,rgba(255,255,255,0.55),rgba(255,255,255,0))] dark:bg-[radial-gradient(circle_at_20%_18%,rgba(37,99,235,0.18),transparent_28%),radial-gradient(circle_at_85%_16%,rgba(34,211,238,0.12),transparent_24%),linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0))]" />
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeSlide.id}
-                      className="relative flex flex-col"
-                      initial={{ opacity: 0, y: 18 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -18 }}
-                      transition={{ duration: 0.24, ease: "easeOut" }}
-                    >
-                      <div className="max-w-4xl shrink-0">
-                        <div className="flex flex-wrap items-center gap-3">
-                          <span className="rounded-full border border-black/5 bg-white/75 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-mutedForeground dark:border-white/10 dark:bg-white/5">
-                            Слайд {activeSlide.id}
-                          </span>
-                          {activeSlide.eyebrow && (
-                            <span className="rounded-full border border-primary/15 bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
-                              {activeSlide.eyebrow}
-                            </span>
-                          )}
-                        </div>
-                        <div className="mt-6 max-w-4xl">
-                          <h3 className="flex flex-wrap items-start gap-x-4 gap-y-3 text-3xl font-semibold leading-tight text-foreground sm:text-5xl sm:leading-[1.05]">
-                            <span className="max-w-3xl">{activeSlide.title}</span>
-                            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[1rem] border border-black/5 bg-white/75 text-slate-700 shadow-[0_16px_30px_rgba(15,23,42,0.07)] dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-100 sm:h-14 sm:w-14 sm:rounded-[1.2rem]">
-                              <ActiveSlideIcon sx={{ fontSize: 28 }} />
-                            </span>
-                          </h3>
-                        </div>
-                        {activeSlide.subtitle && (
-                          <p className="mt-5 max-w-2xl text-base leading-7 text-mutedForeground sm:text-xl">
-                            {activeSlide.subtitle}
-                          </p>
-                        )}
-                      </div>
-
-                      {activeSlide.id === 1 && (
-                        <div className="mt-8">
-                          <div className="relative overflow-hidden rounded-[2rem] border border-black/5 bg-[linear-gradient(135deg,rgba(255,255,255,0.92),rgba(232,241,252,0.92))] p-5 shadow-[0_24px_60px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-[linear-gradient(135deg,rgba(255,255,255,0.04),rgba(37,99,235,0.08))]">
-                            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.14),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(125,211,252,0.12),transparent_26%)]" />
-                            <div className="relative rounded-[1.5rem] border border-slate-300/60 bg-white/80 px-6 py-7 shadow-[0_18px_40px_rgba(15,23,42,0.12)] dark:border-white/10 dark:bg-white/[0.03] sm:px-8 sm:py-9">
-                              <p className="whitespace-pre-line text-base leading-7 text-mutedForeground sm:text-xl">
-                                {"Добро пожаловать в WS ICIA.\nПокажем, как вся работа собирается в одной системе."}
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-
-                      {activeSlide.bullets && activeSlide.layout === "pill-list" && (
-                        <div className="mt-8 flex flex-wrap gap-3">
-                          {activeSlide.bullets.map((bullet) => (
-                            <span
-                              key={bullet}
-                              className="inline-flex items-center gap-2 rounded-full border border-black/8 bg-white/72 px-4 py-2 text-sm font-medium text-slate-700 shadow-[0_12px_24px_rgba(15,23,42,0.06)] dark:border-white/10 dark:bg-white/[0.045] dark:text-slate-200"
-                            >
-                              <AssignmentTurnedInOutlinedIcon sx={{ fontSize: 18 }} />
-                              {bullet}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      {activeSlide.bullets && activeSlide.layout === "feature-list" && (
-                        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                          {activeSlide.bullets.map((bullet, index) => (
-                            <div
-                              key={bullet}
-                              className="rounded-[1.35rem] border border-black/5 bg-white/60 px-4 py-4 shadow-[0_14px_30px_rgba(15,23,42,0.05)] dark:border-white/10 dark:bg-white/[0.04]"
-                            >
-                              <div className="flex items-start gap-3">
-                                <div
-                                  className={cn(
-                                    "flex h-9 w-9 shrink-0 items-center justify-center rounded-full",
-                                    activeSlide.id === 3 || activeSlide.id === 5 || activeSlide.id === 8
-                                      ? "bg-[rgba(59,130,246,0.12)] text-[rgb(37,99,235)] dark:bg-[rgba(56,189,248,0.14)] dark:text-[rgb(125,211,252)]"
-                                      : activeSlide.id === 6
-                                        ? "border border-black/5 bg-white/70 text-slate-700 shadow-[0_10px_24px_rgba(15,23,42,0.06)] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-100"
-                                      : "bg-slate-950 text-white dark:bg-white dark:text-slate-950"
-                                  )}
-                                >
-                                  {activeSlide.id === 3 ? (
-                                    <>
-                                      {index === 0 && <AssignmentIndIcon sx={{ fontSize: 18 }} />}
-                                      {index === 1 && <PendingActionsIcon sx={{ fontSize: 18 }} />}
-                                      {index === 2 && <FolderOpenIcon sx={{ fontSize: 18 }} />}
-                                      {index === 3 && <RateReviewIcon sx={{ fontSize: 18 }} />}
-                                      {index === 4 && <HandshakeIcon sx={{ fontSize: 18 }} />}
-                                      {index === 5 && <ManageAccountsIcon sx={{ fontSize: 18 }} />}
-                                      {index === 6 && <ForumOutlinedIcon sx={{ fontSize: 18 }} />}
-                                      {index === 7 && <DashboardCustomizeOutlinedIcon sx={{ fontSize: 18 }} />}
-                                    </>
-                                  ) : activeSlide.id === 5 ? (
-                                    <>
-                                      {index === 0 && <AssignmentIndOutlinedIcon sx={{ fontSize: 18 }} />}
-                                      {index === 1 && <BallotOutlinedIcon sx={{ fontSize: 18 }} />}
-                                      {index === 2 && <AssignmentAddIcon sx={{ fontSize: 18 }} />}
-                                      {index === 3 && <FactCheckOutlinedIcon sx={{ fontSize: 18 }} />}
-                                      {index === 4 && <BadgeOutlinedIcon sx={{ fontSize: 18 }} />}
-                                    </>
-                                  ) : activeSlide.id === 6 ? (
-                                    <>
-                                      {index === 0 && <FileUploadOutlinedIcon sx={{ fontSize: 18 }} />}
-                                      {index === 1 && <TaskAltOutlinedIcon sx={{ fontSize: 18 }} />}
-                                      {index === 2 && <RateReviewOutlinedIcon sx={{ fontSize: 18 }} />}
-                                      {index === 3 && <HistoryOutlinedIcon sx={{ fontSize: 18 }} />}
-                                      {index === 4 && <FolderCopyOutlinedIcon sx={{ fontSize: 18 }} />}
-                                    </>
-                                  ) : activeSlide.id === 8 ? (
-                                    <>
-                                      {index === 0 && <LooksOneOutlinedIcon sx={{ fontSize: 18 }} />}
-                                      {index === 1 && <GroupAddOutlinedIcon sx={{ fontSize: 18 }} />}
-                                      {index === 2 && <ScienceOutlinedIcon sx={{ fontSize: 18 }} />}
-                                      {index === 3 && <InsightsOutlinedIcon sx={{ fontSize: 18 }} />}
-                                    </>
-                                  ) : (
-                                    <>
-                                      {index % 5 === 0 && <VerifiedOutlinedIcon sx={{ fontSize: 18 }} />}
-                                      {index % 5 === 1 && <ChecklistRtlRoundedIcon sx={{ fontSize: 18 }} />}
-                                      {index % 5 === 2 && <Groups2OutlinedIcon sx={{ fontSize: 18 }} />}
-                                      {index % 5 === 3 && <InsightsOutlinedIcon sx={{ fontSize: 18 }} />}
-                                      {index % 5 === 4 && <RocketLaunchOutlinedIcon sx={{ fontSize: 18 }} />}
-                                    </>
-                                  )}
-                                </div>
-                                <p className="pt-1 text-sm leading-6 text-slate-700 dark:text-slate-200">
-                                  {bullet}
-                                </p>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-
-                      {activeSlide.bullets &&
-                        activeSlide.layout !== "pill-list" &&
-                        activeSlide.layout !== "feature-list" &&
-                        activeSlide.layout !== "hero" && (
-                          <ul className={bulletColumnsClass}>
-                            {activeSlide.bullets.map((bullet, index) => (
-                              <li
-                                key={bullet}
-                                className={cn(
-                                  "text-slate-700 dark:text-slate-200",
-                                  activeSlide.layout === "compact-list"
-                                    ? "flex items-start gap-3 rounded-[1.1rem] border border-black/5 bg-white/55 px-4 py-3 text-sm leading-6 dark:border-white/10 dark:bg-white/[0.035]"
-                                    : "flex items-center gap-4 text-base leading-7"
-                                )}
-                              >
-                                <span
-                                  className={cn(
-                                    "flex shrink-0 items-center justify-center rounded-full",
-                                    activeSlide.layout === "compact-list"
-                                      ? "mt-0.5 h-7 w-7 bg-slate-950 text-white dark:bg-white dark:text-slate-950"
-                                      : "h-9 w-9 border border-black/5 bg-white/70 text-slate-700 shadow-[0_10px_24px_rgba(15,23,42,0.06)] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-100"
-                                  )}
-                                >
-                                  {activeSlide.id === 2 ? (
-                                    <ErrorOutlineIcon
-                                      sx={{ fontSize: activeSlide.layout === "compact-list" ? 16 : 18 }}
-                                    />
-                                  ) : activeSlide.id === 7 ? (
-                                    <>
-                                      {index === 0 && <AccountTreeOutlinedIcon sx={{ fontSize: activeSlide.layout === "compact-list" ? 16 : 18 }} />}
-                                      {index === 1 && <GroupsOutlinedIcon sx={{ fontSize: activeSlide.layout === "compact-list" ? 16 : 18 }} />}
-                                      {index === 2 && <SettingsSuggestOutlinedIcon sx={{ fontSize: activeSlide.layout === "compact-list" ? 16 : 18 }} />}
-                                      {index === 3 && <VisibilityOutlinedIcon sx={{ fontSize: activeSlide.layout === "compact-list" ? 16 : 18 }} />}
-                                      {index === 4 && <TaskAltOutlinedIcon sx={{ fontSize: activeSlide.layout === "compact-list" ? 16 : 18 }} />}
-                                      {index === 5 && <HubOutlinedIcon sx={{ fontSize: activeSlide.layout === "compact-list" ? 16 : 18 }} />}
-                                    </>
-                                  ) : (
-                                    <>
-                                      {index % 6 === 0 && <VerifiedOutlinedIcon sx={{ fontSize: activeSlide.layout === "compact-list" ? 16 : 18 }} />}
-                                      {index % 6 === 1 && <Groups2OutlinedIcon sx={{ fontSize: activeSlide.layout === "compact-list" ? 16 : 18 }} />}
-                                      {index % 6 === 2 && <AssignmentOutlinedIcon sx={{ fontSize: activeSlide.layout === "compact-list" ? 16 : 18 }} />}
-                                      {index % 6 === 3 && <ChatBubbleOutlineRoundedIcon sx={{ fontSize: activeSlide.layout === "compact-list" ? 16 : 18 }} />}
-                                      {index % 6 === 4 && <InsightsOutlinedIcon sx={{ fontSize: activeSlide.layout === "compact-list" ? 16 : 18 }} />}
-                                      {index % 6 === 5 && <BusinessCenterOutlinedIcon sx={{ fontSize: activeSlide.layout === "compact-list" ? 16 : 18 }} />}
-                                    </>
-                                  )}
-                                </span>
-                                <span>{bullet}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-
-                      {activeSlide.steps && (
-                        <div className="mt-8 max-w-3xl">
-                          <Stepper
-                            orientation="vertical"
-                            activeStep={activeSlide.steps.length}
-                            sx={{
-                              ".MuiStepConnector-line": {
-                                borderColor: "rgba(148, 163, 184, 0.28)"
-                              },
-                              ".MuiStepLabel-label": {
-                                color: "inherit",
-                                fontSize: "1rem",
-                                lineHeight: 1.75,
-                                fontWeight: 500
-                              },
-                              ".MuiStepIcon-root": {
-                                color: "rgba(37, 99, 235, 0.22)"
-                              },
-                              ".MuiStepIcon-root.Mui-active, .MuiStepIcon-root.Mui-completed": {
-                                color: "rgb(37, 99, 235)"
-                              }
-                            }}
-                          >
-                            {activeSlide.steps.map((step, index) => (
-                              <Step key={step} completed>
-                                <StepLabel
-                                  icon={
-                                    activeSlide.id === 8 ? (
-                                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[rgba(59,130,246,0.12)] text-[rgb(37,99,235)] dark:bg-[rgba(56,189,248,0.14)] dark:text-[rgb(125,211,252)]">
-                                        {index === 0 && <LooksOneOutlinedIcon sx={{ fontSize: 18 }} />}
-                                        {index === 1 && <GroupAddOutlinedIcon sx={{ fontSize: 18 }} />}
-                                        {index === 2 && <ScienceOutlinedIcon sx={{ fontSize: 18 }} />}
-                                        {index === 3 && <InsightsOutlinedIcon sx={{ fontSize: 18 }} />}
-                                      </span>
-                                    ) : undefined
-                                  }
-                                  sx={
-                                    activeSlide.id === 4
-                                      ? {
-                                          ".MuiStepLabel-iconContainer": {
-                                            paddingRight: "10px"
-                                          },
-                                          ".MuiStepIcon-root": {
-                                            fontSize: "1.35rem"
-                                          }
-                                        }
-                                      : undefined
-                                  }
-                                >
-                                  {step}
-                                </StepLabel>
-                              </Step>
-                            ))}
-                          </Stepper>
-                          {activeSlide.id === 8 && (
-                            <div className="mt-8">
-                              <Button
-                                asChild
-                                size="lg"
-                                className="rounded-full px-8"
-                              >
-                                <a href="https://ws.icia.pro/" target="_blank" rel="noreferrer">
-                                  Начать бесплатно
-                                </a>
-                              </Button>
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </motion.div>
-                  </AnimatePresence>
-
-                  <div className="relative mt-8 flex flex-col gap-4 border-t border-black/5 pt-6 dark:border-white/10 sm:flex-row sm:items-end sm:justify-between">
-                    <div className="max-w-2xl">
-                      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-mutedForeground">
-                        Ключевой тезис
-                      </p>
-                      <p className="mt-3 text-sm leading-7 text-mutedForeground sm:text-base">
-                        {activeSlide.note}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <Button
-                        variant="ghost"
-                        onClick={() =>
-                          setActiveSlideIndex((prev) => Math.max(prev - 1, 0))
-                        }
-                        disabled={isFirstSlide}
-                        className="h-12 rounded-full px-5"
-                      >
-                        <ChevronLeft className="h-4 w-4" />
-                        Назад
-                      </Button>
-                      <Button
-                        onClick={() => {
-                          if (isLastSlide) {
-                            window.open("https://ws.icia.pro/", "_blank", "noopener,noreferrer");
-                            return;
-                          }
-
-                          setActiveSlideIndex((prev) =>
-                            Math.min(prev + 1, platformPresentationSlides.length - 1)
-                          );
-                        }}
-                        className="h-12 rounded-full px-5"
-                      >
-                        {isLastSlide ? "Перейти" : "Далее"}
-                        {!isLastSlide && <ChevronRight className="h-4 w-4" />}
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-
-                <aside className="flex flex-col border-t border-black/5 bg-black/[0.02] px-5 py-6 dark:border-white/10 dark:bg-white/[0.025] lg:absolute lg:right-0 lg:top-0 lg:w-[340px] lg:border-l lg:border-t-0 sm:px-6">
-                  <div className="flex items-center justify-between">
-                    <p className="text-sm font-semibold text-foreground">
-                      Все слайды
-                    </p>
-                    <p className="text-xs uppercase tracking-[0.18em] text-mutedForeground">
-                      {platformPresentationSlides.length} экранов
-                    </p>
-                  </div>
-                  <div
-                    className="mt-5 grid gap-2 overflow-y-auto pr-1"
-                    style={
-                      presentationContentHeight > 0
-                        ? { maxHeight: Math.max(presentationContentHeight - 72, 240) }
-                        : undefined
-                    }
-                  >
-                    {platformPresentationSlides.map((slide, index) => (
-                      <button
-                        key={slide.id}
-                        type="button"
-                        onClick={() => setActiveSlideIndex(index)}
-                        className={cn(
-                          "relative rounded-[1.35rem] border px-4 py-3 text-left transition",
-                          index === activeSlideIndex
-                            ? "border-primary/40 bg-[linear-gradient(135deg,rgba(255,255,255,1),rgba(219,234,254,0.95))] text-foreground shadow-[0_18px_40px_rgba(37,99,235,0.18)] dark:bg-[linear-gradient(135deg,rgba(37,99,235,0.2),rgba(255,255,255,0.08))]"
-                            : "border-black/5 bg-white/55 text-mutedForeground hover:bg-white/80 dark:border-white/10 dark:bg-white/[0.035] dark:hover:bg-white/[0.06]"
-                        )}
-                      >
-                        {index === activeSlideIndex && (
-                          <span className="absolute inset-y-3 left-0 w-1 rounded-r-full bg-primary" />
-                        )}
-                        <p
-                          className={cn(
-                            "text-xs font-semibold uppercase tracking-[0.2em]",
-                            index === activeSlideIndex
-                              ? "text-primary"
-                              : "text-mutedForeground"
-                          )}
-                        >
-                          {String(slide.id).padStart(2, "0")}
-                        </p>
-                        <p
-                          className={cn(
-                            "mt-2 text-sm font-medium leading-5",
-                            index === activeSlideIndex
-                              ? "text-foreground"
-                              : "text-inherit"
-                          )}
-                        >
-                          {slide.title}
-                        </p>
-                      </button>
-                    ))}
-                  </div>
-                </aside>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <motion.section
-        className="mx-auto w-full max-w-6xl px-6 py-20"
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={stagger}
-      >
-        <motion.div
-          className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]"
-          variants={fadeUp}
-        >
-          <div className="space-y-6">
-            <p className="inline-flex rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.24em] text-primary shadow-[0_10px_24px_rgba(37,99,235,0.08)]">
-              Преимущества для организаций и подрядчиков
-            </p>
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-              Управление распределенной подрядной сетью в одном рабочем контуре
-            </h2>
-            <ul className="space-y-3 text-mutedForeground">
-              {["Контроль распределенных исполнителей", "Прозрачная приемка результата", "Учет оборудования, storage и usage"].map(
-                (item) => (
-                  <li key={item} className="flex items-center gap-3">
-                    <span className="h-2 w-2 rounded-full bg-primary" />
-                    {item}
-                  </li>
-                )
-              )}
-            </ul>
-            <Button asChild size="lg">
-              <a href="https://ws.icia.pro/" target="_blank" rel="noreferrer">
-                Запросить демо для организации
-              </a>
-            </Button>
-          </div>
-          <div className="grid gap-4">
-            {[
-              {
-                title: "Единый контроль объектов и БС",
-                description: "Вся информация по задачам, объектам, БС, статусам и ответственным живет в одной системе без разрыва между постановкой, выполнением и приемкой.",
-              },
-              {
-                title: "Приемка без хаоса в файлах",
-                description: "Фотоотчеты, документы, замечания и повторная сдача проходят внутри платформы, а не в разрозненных чатах и папках.",
-              },
-              {
-                title: "Автоматизированный учет оборудования",
-                description: "Импортируйте оборудование, связывайте позиции с задачами, контролируйте резерв, монтаж, возврат, утилизацию и расхождения по проекту.",
-              },
-              {
-                title: "Монетизация и enterprise-контроль",
-                description: "Управляйте рабочими местами, хранилищем, интеграциями и внешним подрядным контуром на уровне зрелой B2B-платформы.",
-              },
-            ].map((item) => (
-              <div
-                key={item.title}
-                className="glass rounded-2xl p-5"
-              >
-                <p className="text-sm font-semibold">{item.title}</p>
-                <p className="mt-2 text-xs text-mutedForeground">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-      </motion.section>
-
-      <motion.section
-        className="mx-auto w-full max-w-6xl px-6 py-20"
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={stagger}
-      >
-        <motion.div
-          className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]"
-          variants={fadeUp}
-        >
-          <div className="order-2 grid gap-4 lg:order-1">
-            {[
-              {
-                title: "Задачи и геолокации",
-                description:
-                  "Вся информация по работе: что делать, где находится объект, какой срок, какие материалы и с кем коммуницировать по задаче.",
-              },
-              {
-                title: "Фотоотчёты и подтверждение работ",
-                description:
-                  "Загружай фото прямо с объекта, получай замечания, исправляй и досдавай результат без потери истории.",
-              },
-              {
-                title: "Документы и согласование",
-                description:
-                  "Проектировщики и другие исполнители сдают PDF-документы с версиями, замечаниями и понятным статусом согласования.",
-              },
-              {
-                title: "Рейтинг, специализация и Q&A",
-                description:
-                  "Профиль, специализации, рейтинг, портфолио и база знаний помогают чаще получать релевантные задачи и быстрее решать сложные кейсы.",
-              },
-            ].map((item) => (
-              <div
-                key={item.title}
-                className="glass rounded-2xl p-5"
-              >
-                <p className="text-sm font-semibold">{item.title}</p>
-                <p className="mt-2 text-xs text-mutedForeground">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-          <div className="order-1 space-y-6 lg:order-2">
-            <p className="inline-flex rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.24em] text-primary shadow-[0_10px_24px_rgba(37,99,235,0.08)]">
-              Преимущества для исполнителей
-            </p>
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-              Прозрачные задачи, понятная приемка и видимый статус оплаты
-            </h2>
-            <ul className="space-y-3 text-mutedForeground">
-              {["Быстрый доступ к задачам", "Фотоотчеты и документы в одном месте", "Прозрачный учет приемки и оплат", "Чаты и уведомления без потери контекста", "Q&A и поддержка сообщества"].map(
-                (item) => (
-                  <li key={item} className="flex items-center gap-3">
-                    <span className="h-2 w-2 rounded-full bg-primary" />
-                    {item}
-                  </li>
-                )
-              )}
-            </ul>
-            <Button asChild size="lg">
-              <a href="https://ws.icia.pro/" target="_blank" rel="noreferrer">
-                Подключиться как исполнитель
-              </a>
-            </Button>
-          </div>
-        </motion.div>
-      </motion.section>
-      <motion.section
-        className="mx-auto w-full max-w-6xl px-6 py-20"
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={stagger}
-      >
-        <motion.div className="space-y-6 text-center" variants={fadeUp}>
-          <p className="inline-flex rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.24em] text-primary shadow-[0_10px_24px_rgba(37,99,235,0.08)]">
-            Тарифы
-          </p>
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-            Понятная модель подключения по рабочим местам
-          </h2>
-          <p className="mx-auto max-w-3xl text-mutedForeground">
-            Тарифы масштабируются вместе с организацией: от базового операционного
-            контура до расширенного управления подрядной сетью, документами,
-            оборудованием и интеграциями.
-          </p>
-        </motion.div>
-        <motion.div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4" variants={stagger}>
-          {[
-            {
-              title: "Free",
-              description: "Для первого запуска и проверки платформы на небольшом количестве задач.",
-              price: "0 ₽",
-              priceNote: "бесплатно",
-              details: [
-                "До 5 активных пользователей",
-                "1 проект в организации",
-                "До 10 задач в неделю",
-                "5 GB хранилища включено",
-                "Публикация задач через marketplace",
-                "Без внутреннего конкурса и расширенного рабочего контура"
-              ]
-            },
-            {
-              title: "Pro",
-              description: "Для команд, которым нужен единый рабочий контур по проектам и задачам.",
-              price: "750 ₽",
-              priceNote: "за пользователя в месяц",
-              details: [
-                "Полноценная командная работа в workspace",
-                "Организация, роли, участники и проекты",
-                "Проекты, задачи по объектам и БС",
-                "Мессенджер, прямое назначение и внутренние конкурсы",
-                "Фотоотчеты, комментарии и история событий",
-                "PDF-согласование документов с замечаниями и версиями",
-                "50 GB хранилища включено"
-              ]
-            },
-            {
-              title: "Premium",
-              description: "Для зрелых подрядных организаций с расширенным контролем, документацией и ресурсным учетом.",
-              price: "1 000 ₽",
-              priceNote: "за пользователя в месяц",
-              details: [
-                "Все возможности Pro",
-                "200 GB хранилища включено",
-                "Автоматизированный учет оборудования и контроль расхождений",
-                "Продвинутые интеграции, аудит и storage controls",
-                "Подключение собственного S3 и расширенный операционный контроль"
-              ]
-            },
-            {
-              title: "Enterprise",
-              description: "Для крупных организаций с индивидуальными требованиями по безопасности, SLA и модели внедрения.",
-              price: "-",
-              priceNote: "по запросу",
-              details: [
-                "Все возможности Premium",
-                "Персональные лимиты по пользователям и storage",
-                "Индивидуальные интеграции и контур безопасности",
-                "SLA, audit requirements и договорная модель",
-                "Персональный менеджер и формат внедрения под организацию",
-                "Индивидуальная стоимость и условия"
-              ]
-            }
-          ].map((item) => (
-            <motion.div
-              key={item.title}
-              className="glass flex h-full flex-col rounded-3xl p-6 text-left"
-              variants={fadeUp}
-            >
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-primary">
-                {item.title}
-              </p>
-              <p className="mt-4 text-3xl font-semibold text-foreground">{item.price}</p>
-              <p className="mt-1 text-xs uppercase tracking-[0.18em] text-mutedForeground">
-                {item.priceNote}
-              </p>
-              <p className="mt-4 text-sm text-mutedForeground">
-                {item.description}
-              </p>
-              <ul className="mt-6 space-y-3 text-sm text-mutedForeground">
-                {item.details.map((detail) => (
-                  <li key={detail} className="flex items-start gap-3">
-                    <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-primary" />
-                    <span>{detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </motion.div>
-        <motion.div className="mt-10 flex justify-center" variants={fadeUp}>
-          <Button asChild size="lg" className="rounded-full px-8">
-            <a href="https://ws.icia.pro/" target="_blank" rel="noreferrer">
-              Зарегистрироваться бесплатно
-            </a>
-          </Button>
-        </motion.div>
-      </motion.section>
-      <motion.section
         id="contact"
         className="mx-auto w-full max-w-5xl px-6 py-24"
         initial="hidden"
@@ -2343,18 +1593,32 @@ export default function Home() {
       >
         <motion.div className="text-center" variants={fadeUp}>
           <p className="text-sm uppercase tracking-[0.2em] text-mutedForeground">
-            Есть вопросы?
+            Регистрация в WS ICIA
           </p>
           <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">
-            Свяжитесь с нами
+            Начните работу на платформе
           </h2>
           <p className="mt-3 text-mutedForeground">
-            Оставьте заявку, и мы покажем платформу, обсудим ваш процесс и
-            предложим формат пилотного запуска.
+            Зарегистрируйтесь в WS ICIA, чтобы создавать профиль, подключать команду,
+            вести проекты и работать с задачами в единой цифровой среде.
+          </p>
+          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Button asChild size="lg">
+              <a href="https://ws.icia.pro/" target="_blank" rel="noreferrer">
+                Присоединиться к ассоциации
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="ghost">
+              <a href="/#contact-form">Задать вопрос</a>
+            </Button>
+          </div>
+          <p className="mt-4 text-sm text-mutedForeground">
+            Для специалистов, подрядчиков, проектировщиков и организаций связи.
           </p>
         </motion.div>
 
         <motion.form
+          id="contact-form"
           onSubmit={handleSubmit}
           className="glass mt-10 grid gap-6 rounded-2xl p-8"
           variants={fadeUp}
@@ -2435,11 +1699,20 @@ export default function Home() {
       <footer className="border-t border-black/5 bg-white/70 dark:border-white/10 dark:bg-[#0b1224]">
         <div className="mx-auto grid w-full max-w-6xl gap-8 px-6 py-12 md:grid-cols-[1.2fr_1fr_1fr]">
           <div className="space-y-3">
-            <p className="text-sm uppercase tracking-[0.2em] text-mutedForeground">
-              ICIA
-            </p>
+            <a href="/#hero" className="inline-flex items-center" aria-label="На главный экран">
+              <Image
+                src={theme === "dark" ? "/logo/logo-light.png" : "/logo/logo-dark.png"}
+                alt="ICIA"
+                width={132}
+                height={36}
+                className="h-9 w-auto"
+                draggable={false}
+                onContextMenu={preventImageContextMenu}
+                onDragStart={preventImageDragStart}
+              />
+            </a>
             <p className="text-mutedForeground">
-              ICIA — Industrial Cellular Installers Association
+              ICIA — International Cellular Installers Association
             </p>
             <p className="text-xs text-mutedForeground">
               Политика конфиденциальности / 152-ФЗ
@@ -2447,12 +1720,20 @@ export default function Home() {
           </div>
           <div className="space-y-2 text-sm text-mutedForeground">
             <p className="text-xs uppercase tracking-[0.2em]">Меню</p>
-            <a href="/#about" className="block hover:text-foreground">О проекте</a>
-            <a href="/#platform" className="block hover:text-foreground">Платформа</a>
-            <a href="/#contact" className="block hover:text-foreground">Контакты</a>
+            <a href="/#about" className="block hover:text-foreground">О ICIA</a>
+            <a href="/#mission" className="block hover:text-foreground">Манифест</a>
+            <a href="/#platform" className="block hover:text-foreground">WS ICIA</a>
+            <a
+              href="https://ws.icia.pro/"
+              target="_blank"
+              rel="noreferrer"
+              className="block hover:text-foreground"
+            >
+              Войти
+            </a>
           </div>
           <div className="space-y-3 text-sm text-mutedForeground">
-            <p className="text-xs uppercase tracking-[0.2em]">Присоеденяйтесь</p>
+            <p className="text-xs uppercase tracking-[0.2em]">Присоединяйтесь</p>
             <div className="flex items-center gap-3">
               <Tooltip title="Телеграм" arrow placement="top">
                 <a
