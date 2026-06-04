@@ -2,28 +2,67 @@
 
 import Head from "next/head";
 import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
-  BriefcaseBusiness,
-  CheckCircle2,
+  ChevronLeft,
   ChevronRight,
-  ClipboardList,
-  FileCheck2,
-  Hammer,
-  MapPinned,
-  Menu,
   Moon,
-  Network,
-  ShieldCheck,
   Sun,
-  Users2,
-  Workflow,
-  X
+  X,
 } from "lucide-react";
 import TelegramIcon from "@mui/icons-material/Telegram";
+import YouTubeIcon from "@mui/icons-material/YouTube";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
+import ApartmentOutlinedIcon from "@mui/icons-material/ApartmentOutlined";
+import AssignmentTurnedInOutlinedIcon from "@mui/icons-material/AssignmentTurnedInOutlined";
+import AssignmentAddIcon from "@mui/icons-material/AssignmentAdd";
+import AssignmentIndOutlinedIcon from "@mui/icons-material/AssignmentIndOutlined";
+import AssignmentOutlinedIcon from "@mui/icons-material/AssignmentOutlined";
+import AssignmentIndIcon from "@mui/icons-material/AssignmentInd";
+import AutorenewRoundedIcon from "@mui/icons-material/AutorenewRounded";
+import BadgeOutlinedIcon from "@mui/icons-material/BadgeOutlined";
+import BallotOutlinedIcon from "@mui/icons-material/BallotOutlined";
+import BusinessCenterOutlinedIcon from "@mui/icons-material/BusinessCenterOutlined";
+import ChatBubbleOutlineRoundedIcon from "@mui/icons-material/ChatBubbleOutlineRounded";
+import ChecklistRtlRoundedIcon from "@mui/icons-material/ChecklistRtlRounded";
+import DashboardCustomizeOutlinedIcon from "@mui/icons-material/DashboardCustomizeOutlined";
+import DevicesIcon from "@mui/icons-material/Devices";
+import Diversity3OutlinedIcon from "@mui/icons-material/Diversity3Outlined";
+import FactCheckOutlinedIcon from "@mui/icons-material/FactCheckOutlined";
+import FileUploadOutlinedIcon from "@mui/icons-material/FileUploadOutlined";
+import FolderCopyOutlinedIcon from "@mui/icons-material/FolderCopyOutlined";
+import ForumOutlinedIcon from "@mui/icons-material/ForumOutlined";
+import FolderOpenIcon from "@mui/icons-material/FolderOpen";
+import GroupAddOutlinedIcon from "@mui/icons-material/GroupAddOutlined";
+import GroupsOutlinedIcon from "@mui/icons-material/GroupsOutlined";
+import Groups2OutlinedIcon from "@mui/icons-material/Groups2Outlined";
+import HandshakeIcon from "@mui/icons-material/Handshake";
+import HubOutlinedIcon from "@mui/icons-material/HubOutlined";
+import InsightsOutlinedIcon from "@mui/icons-material/InsightsOutlined";
+import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
+import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
+import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined";
+import LooksOneOutlinedIcon from "@mui/icons-material/LooksOneOutlined";
+import PendingActionsIcon from "@mui/icons-material/PendingActions";
+import RateReviewIcon from "@mui/icons-material/RateReview";
+import RateReviewOutlinedIcon from "@mui/icons-material/RateReviewOutlined";
+import RocketLaunchOutlinedIcon from "@mui/icons-material/RocketLaunchOutlined";
+import SyncProblemIcon from "@mui/icons-material/SyncProblem";
+import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
+import ScienceOutlinedIcon from "@mui/icons-material/ScienceOutlined";
+import SettingsSuggestOutlinedIcon from "@mui/icons-material/SettingsSuggestOutlined";
+import TaskAltOutlinedIcon from "@mui/icons-material/TaskAltOutlined";
+import TrendingUpOutlinedIcon from "@mui/icons-material/TrendingUpOutlined";
+import TipsAndUpdatesOutlinedIcon from "@mui/icons-material/TipsAndUpdatesOutlined";
+import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
+import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
+import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import Tooltip from "@mui/material/Tooltip";
+import Step from "@mui/material/Step";
+import StepLabel from "@mui/material/StepLabel";
+import Stepper from "@mui/material/Stepper";
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "framer-motion";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -40,189 +79,209 @@ import {
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } }
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
 };
 
 const stagger = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.1 } }
+  show: { transition: { staggerChildren: 0.12 } }
 };
 
-const navLinks = [
-  { href: "/#association", label: "Ассоциация" },
-  { href: "/#standards", label: "Стандарты" },
-  { href: "/#platform", label: "Платформа" },
-  { href: "/#audiences", label: "Участникам" },
-  { href: "/#pilot", label: "Пилот" },
-  { href: "/#contact", label: "Контакты" }
-];
+const mockupContainer = {
+  hidden: { opacity: 0, x: 48 },
+  show: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.55, ease: "easeOut", when: "beforeChildren", staggerChildren: 0.12, delayChildren: 0.08 }
+  }
+};
 
-const heroStats = [
-  "Профессиональное сообщество участников рынка сотовой инфраструктуры",
-  "Единые правила качества, безопасности, отчетности и приемки",
-  "Рабочая цифровая среда WS ICIA для проектов и объектов связи"
-];
+const mockupItem = {
+  hidden: { opacity: 0, x: 30 },
+  show: { opacity: 1, x: 0, transition: { duration: 0.45, ease: "easeOut" } }
+};
 
-const problems = [
-  "Разрозненные коммуникации",
-  "Непрозрачная приемка",
-  "Потеря документов и фотоотчетов",
-  "Сложность контроля качества",
-  "Сложность контроля безопасности",
-  "Отсутствие подтвержденной истории работ",
-  "Разные требования от проекта к проекту"
-];
+const mockupScreens = {
+  contractor: {
+    main: "/mockups/contractor-desktop-main.png",
+    overlays: [
+      "/mockups/contractor-desktop-side-1.png",
+      "/mockups/contractor-desktop-side-2.png"
+    ]
+  },
+  specialist: {
+    main: "/mockups/specialist-mobile-main.png",
+    overlays: [
+      "/mockups/specialist-mobile-side-1.png",
+      "/mockups/specialist-mobile-side-2.png"
+    ]
+  }
+};
 
-const pillars = [
+const preventImageContextMenu = (event: React.MouseEvent) => {
+  event.preventDefault();
+};
+
+const preventImageDragStart = (event: React.DragEvent) => {
+  event.preventDefault();
+};
+
+const audienceContent = {
+  contractor: {
+    title: "Для организаций и подрядчиков",
+    description:
+      "WS ICIA помогает управлять проектами и исполнителями от постановки задачи до приемки результата. В одном контуре остаются объекты, сроки, ответственные, документы, фотоотчеты, замечания и история согласований.",
+    bullets: [
+      "Проекты, объекты, задачи, роли и доступы команды",
+      "Назначение исполнителей, отклики и контроль статусов",
+      "Фотоотчеты, документы, замечания и приемка результата",
+      "Аудит оборудования, материалов и привязка к объектам",
+      "Прозрачность по срокам, качеству, оплатам и истории работ"
+    ]
+  },
+  specialist: {
+    title: "Для исполнителей, проектировщиков и монтажников",
+    description:
+      "Исполнители получают понятный рабочий процесс: задача, объект, материалы, сроки, комментарии, отчетность и сдача результата в одном месте. Выполненные работы формируют подтвержденную историю опыта.",
+    bullets: [
+      "Назначенные задачи, доступные публикации и отклики",
+      "Адреса, координаты, вложения, требования и сроки",
+      "Фотоотчеты, документы, версии и исправление замечаний",
+      "Комментарии и уведомления без потери контекста задачи",
+      "Рабочий процесс для проектировщиков, инженеров и монтажников",
+      "Профиль, специализации, выплаты и подтвержденный опыт"
+    ]
+  }
+};
+
+type PresentationSlide = {
+  id: number;
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  bullets?: string[];
+  steps?: string[];
+  note: string;
+  layout?:
+    | "hero"
+    | "list"
+    | "split-list"
+    | "stepper"
+    | "pill-list"
+    | "feature-list"
+    | "compact-list";
+};
+
+const platformPresentationSlides: PresentationSlide[] = [
   {
-    title: "Ассоциация участников рынка",
-    text: "Профессиональное сообщество организаций и специалистов, работающих в сфере строительства, модернизации и обслуживания объектов сотовой связи.",
-    icon: Users2
+    id: 1,
+    eyebrow: "WS ICIA",
+    title:
+      "Цифровая среда для участников ассоциации",
+    subtitle: "WS ICIA помогает вести проекты, задачи, документы и коммуникации в одном месте",
+    layout: "hero",
+    note:
+      "WS ICIA поддерживает ежедневную работу участников ассоциации: проекты, история задач, документы, фотоотчеты и подтвержденный опыт."
   },
   {
-    title: "Стандарты качества и безопасности",
-    text: "Единые правила постановки задач, фотоотчетности, приемки, работы с замечаниями и соблюдения базовых требований безопасности.",
-    icon: ShieldCheck
+    id: 2,
+    title: "Зачем участникам нужна общая рабочая среда",
+    subtitle: "Типичные сложности, когда проектная работа разбросана по чатам, таблицам и папкам",
+    bullets: [
+      "История работ и замечаний теряется между почтой, чатами и папками",
+      "Специалистам и подрядчикам трудно показать подтвержденный опыт по проектам",
+      "Документы, фотоотчеты и согласования живут в разных местах",
+      "Заказчику и подрядчику сложнее видеть единый статус результата",
+      "Надежные связи между участниками рынка формируются медленнее"
+    ],
+    layout: "list",
+    note:
+      "Когда рабочий процесс разорван, страдают прозрачность, доверие и накопление подтвержденного опыта."
   },
   {
-    title: "Цифровая платформа WS ICIA",
-    text: "Операционная среда для управления проектами, объектами, задачами, исполнителями, документами, оборудованием и отчетностью.",
-    icon: Workflow
+    id: 3,
+    title: "Что дает WS ICIA участникам ассоциации",
+    subtitle: "Основные возможности рабочей среды",
+    bullets: [
+      "Проекты, роли участников и рабочие пространства организаций",
+      "Задачи по объектам и базовым станциям со сроками и статусами",
+      "Фотоотчеты, документы и приемка без потери контекста",
+      "Профили специалистов, команд и организаций",
+      "Комментарии, события и уведомления внутри проекта",
+      "Учет оборудования и материалов по задачам",
+      "История выполненных работ и взаимодействий",
+      "Единая цифровая среда вместо набора разрозненных инструментов"
+    ],
+    layout: "feature-list",
+    note:
+      "WS ICIA делает проектную среду понятнее и помогает участникам ассоциации работать прозрачнее."
   },
   {
-    title: "Репутация и подтвержденный опыт",
-    text: "Профессиональные профили участников, история выполненных задач, результаты приемки и развитие квалификационных уровней внутри ассоциации.",
-    icon: FileCheck2
+    id: 4,
+    title: "Как выглядит работа внутри WS ICIA",
+    subtitle: "Простой сквозной сценарий для организации, подрядчика и исполнителя",
+    layout: "stepper",
+    steps: [
+      "Организация или команда создает проект и подключает участников",
+      "По объектам формируются задачи, сроки и ответственные",
+      "Исполнитель получает задачу и работает с материалами в системе",
+      "Результат сдается через фотоотчет или документы",
+      "Замечания и согласование ведутся внутри проекта",
+      "После приемки работа остается в цифровой истории участника"
+    ],
+    note:
+      "Так формируется не только удобный процесс, но и подтвержденная история выполненных работ."
+  },
+  {
+    id: 5,
+    title: "Работа с участниками и командами",
+    subtitle: "Гибкая модель взаимодействия внутри ассоциации",
+    bullets: [
+      "Назначение специалистов и подрядчиков по ролям и задачам",
+      "Подключение внутренних и внешних участников в одном проекте",
+      "Учет специализаций, региона, рейтинга и подтвержденного опыта",
+      "История взаимодействий между командами и организациями",
+      "Прозрачный выбор исполнителей по реальным результатам"
+    ],
+    layout: "feature-list",
+    note:
+      "Рабочая среда помогает участникам ассоциации быстрее находить друг друга и работать без лишних разрывов."
+  },
+  {
+    id: 6,
+    title: "Контроль результата и документов",
+    subtitle: "Фотоотчеты, приемка и материалы проекта в одном контуре",
+    bullets: [
+      "Фотоотчеты с привязкой к задаче и объекту",
+      "Замечания, исправления и повторная сдача без потери истории",
+      "Документы с версиями и понятным статусом согласования",
+      "Централизованное хранение материалов проекта",
+      "Прозрачная история решений по приемке"
+    ],
+    layout: "feature-list",
+    note:
+      "Приемка становится понятнее для всех участников проекта и остается частью общей профессиональной истории."
   }
 ];
 
-const orgBenefits = [
-  "Единое рабочее пространство для проектов и задач",
-  "Назначение исполнителей и контроль сроков",
-  "Стандартизированная приемка",
-  "История замечаний и доработок",
-  "Учет оборудования и документов",
-  "Понятная отчетность",
-  "Снижение хаоса в чатах и таблицах",
-  "Повышение доверия со стороны заказчиков",
-  "Поддержка ассоциации и участие в профессиональном сообществе"
-];
-
-const specialistBenefits = [
-  "Понятные задачи и требования до начала работ",
-  "Прозрачная приемка",
-  "Единые стандарты фотоотчетности",
-  "Профессиональный профиль участника",
-  "История выполненных задач",
-  "Подтверждение опыта делом",
-  "Развитие квалификационного уровня внутри ассоциации",
-  "Поддержка сообщества",
-  "Более понятное взаимодействие с организациями"
-];
-
-const standards = [
-  "Стандарт карточки объекта и задачи",
-  "Стандарт постановки задачи",
-  "Стандарт фотоотчета",
-  "Стандарт приемки работ",
-  "Стандарт работы с замечаниями",
-  "Стандарт документооборота",
-  "Стандарт учета оборудования",
-  "Базовый safety checklist",
-  "Стандарт профиля участника",
-  "Стандарт подтверждения опыта"
-];
-
-const platformModules = [
-  "Организации и участники",
-  "Проекты и объекты связи",
-  "Базовые станции и адресные объекты",
-  "Задачи и назначение исполнителей",
-  "Фотоотчеты и документы",
-  "Замечания и приемка",
-  "Оборудование и логистика",
-  "Роли и доступы",
-  "История работ и коммуникаций",
-  "Аналитика и контроль выполнения"
-];
-
-const safetyPoints = [
-  "Базовые safety checklist перед выходом на объект",
-  "Фиксация требований до начала работ",
-  "Подтверждение инструктажей и документов там, где это применимо",
-  "Фотофиксация критичных этапов",
-  "История замечаний и повторной приемки",
-  "Разбор типовых ошибок внутри сообщества"
-];
-
-const communityPoints = [
-  "Обмен практическим опытом",
-  "Обсуждение типовых ошибок",
-  "Развитие стандартов вместе с участниками",
-  "База знаний",
-  "Профессиональная репутация",
-  "Поддержка новых участников",
-  "Формирование более зрелой отраслевой культуры"
-];
-
-const joinSteps = [
-  "Подать заявку",
-  "Указать роль: организация, исполнитель, проектировщик, монтажная бригада, партнер или заказчик",
-  "Пройти первичную верификацию",
-  "Создать профиль организации или специалиста",
-  "Подключиться к платформе WS ICIA",
-  "Работать по стандартам ICIA",
-  "Развивать профессиональную репутацию и историю выполненных работ"
-];
-
-const pricingPlans = [
-  {
-    title: "Free",
-    description: "Для знакомства с платформой и базового участия.",
-    features: [
-      "Подача заявки и стартовый профиль участника",
-      "Базовое знакомство с рабочей средой",
-      "Подходит для первого входа в пилотный контур"
-    ]
-  },
-  {
-    title: "Pro",
-    description: "Для активных участников, специалистов и небольших команд.",
-    features: [
-      "Работа по задачам и объектам",
-      "Фотоотчеты, документы и история приемки",
-      "Развитие профиля и подтвержденного опыта"
-    ]
-  },
-  {
-    title: "Premium",
-    description: "Для организаций, которые управляют проектами, исполнителями, документами, оборудованием и приемкой.",
-    features: [
-      "Управление проектами и региональными командами",
-      "Назначение исполнителей и контроль замечаний",
-      "Документы, оборудование и внутренняя отчетность"
-    ]
-  },
-  {
-    title: "Enterprise",
-    description: "Для крупных организаций, операторов, инфраструктурных компаний и комплексных внедрений.",
-    features: [
-      "Расширенные роли и контроль доступа",
-      "Пилот и внедрение под сложный контур",
-      "Индивидуальные условия подключения"
-    ]
-  }
-];
-
-const roleOptions = [
-  "Организация / региональный подрядчик",
-  "Исполнитель / специалист",
-  "Проектировщик",
-  "Монтажная бригада",
-  "Потенциальный заказчик",
-  "Партнер",
-  "Другое"
-];
+const slideIconMap = {
+  1: DevicesIcon,
+  2: SyncProblemIcon,
+  3: TipsAndUpdatesOutlinedIcon,
+  4: Groups2OutlinedIcon,
+  5: Diversity3OutlinedIcon,
+  6: FactCheckOutlinedIcon,
+  7: TrendingUpOutlinedIcon,
+  8: RocketLaunchOutlinedIcon,
+  10: ApartmentOutlinedIcon,
+  11: ChatBubbleOutlineRoundedIcon,
+  12: VerifiedOutlinedIcon,
+  13: AutorenewRoundedIcon,
+  14: Inventory2OutlinedIcon,
+  15: SupportAgentOutlinedIcon,
+  16: ChecklistRtlRoundedIcon,
+  17: AssignmentTurnedInOutlinedIcon
+} as const;
 
 type RegionStat = { regionCode: string; label: string; count: number };
 type MapMarker = {
@@ -241,6 +300,7 @@ type RegionStatInput = {
 const fallbackRegions: RegionStat[] = [
   { regionCode: "38", label: "Иркутская область", count: 1 }
 ];
+const contractorOverlayImageClass = "w-full rounded-lg object-cover";
 const regionGeocodeCache = new Map<string, [number, number]>();
 let russiaBoundsCache: [[number, number], [number, number]] | null = null;
 const RUSSIA_BOUNDS_FALLBACK: [[number, number], [number, number]] = [
@@ -253,14 +313,6 @@ const RUSSIA_OVERVIEW_MIN_ZOOM_DESKTOP = 3.15;
 const RUSSIA_OVERVIEW_MAX_ZOOM = 4.1;
 const RED_LOCATION_MARKER_ICON =
   "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27%23ef4444%27%3E%3Cpath%20d%3D%27M12%202.25a7.75%207.75%200%2000-7.75%207.75c0%205.63%206.47%2011.22%207.05%2011.7a1.1%201.1%200%20001.4%200c.58-.48%207.05-6.07%207.05-11.7A7.75%207.75%200%200012%202.25zm0%2010.5a2.75%202.75%200%20110-5.5%202.75%202.75%200%20010%205.5z%27/%3E%3C/svg%3E";
-
-const preventImageContextMenu = (event: React.MouseEvent) => {
-  event.preventDefault();
-};
-
-const preventImageDragStart = (event: React.DragEvent) => {
-  event.preventDefault();
-};
 
 const buildGeocodeQueries = (label: string): string[] => {
   const normalized = label.trim();
@@ -286,8 +338,8 @@ const buildGeocodeQueries = (label: string): string[] => {
 const fallbackCoordsByRegionCode = (regionCode: string): [number, number] => {
   const numeric = Number.parseInt(regionCode, 10);
   const seed = Number.isFinite(numeric) ? numeric : 0;
-  const lat = 43 + ((seed * 17) % 26);
-  const lon = 30 + ((seed * 29) % 125);
+  const lat = 43 + ((seed * 17) % 26); // 43..68
+  const lon = 30 + ((seed * 29) % 125); // 30..154
   return [lat, lon];
 };
 
@@ -341,7 +393,7 @@ async function fitMapToRussia(mapInstance: any, ymaps: any) {
         russiaBoundsCache = bounds as [[number, number], [number, number]];
       }
     } catch {
-      // Fallback below.
+      // Fall through to fallback bounds.
     }
   }
 
@@ -447,10 +499,14 @@ function YandexMap() {
 
               try {
                 for (const query of buildGeocodeQueries(label)) {
-                  const geocodeResult = await ymaps.geocode(query, { results: 1 });
+                  const geocodeResult = await ymaps.geocode(query, {
+                    results: 1
+                  });
                   const first = geocodeResult.geoObjects.get(0);
                   const coords = first?.geometry?.getCoordinates?.();
-                  if (!Array.isArray(coords) || coords.length !== 2) continue;
+                  if (!Array.isArray(coords) || coords.length !== 2) {
+                    continue;
+                  }
 
                   const normalized: [number, number] = [coords[0], coords[1]];
                   regionGeocodeCache.set(region.regionCode, normalized);
@@ -462,7 +518,7 @@ function YandexMap() {
                   };
                 }
               } catch {
-                // Fallback below.
+                // Fall through to deterministic fallback coordinates.
               }
 
               const fallbackCoords = fallbackCoordsByRegionCode(region.regionCode);
@@ -482,7 +538,7 @@ function YandexMap() {
             new ymaps.Placemark(
               marker.coords,
               {
-                balloonContent: `${marker.label}: ${marker.count} участников`
+                balloonContent: `${marker.label}: ${marker.count} пользователей`
               },
               {
                 iconLayout: "default#image",
@@ -492,9 +548,11 @@ function YandexMap() {
               }
             )
         );
-
         placemarks.forEach((placemark) => mapInstance.geoObjects.add(placemark));
+        console.info("[icia-map] regions:", regions.length, "placemarks:", placemarks.length, resolvedMarkers);
+
         await fitMapToRussia(mapInstance, ymaps);
+
         mapInstanceRef.current = mapInstance;
       });
     };
@@ -504,7 +562,8 @@ function YandexMap() {
       const yandexMapsApiKey = process.env.NEXT_PUBLIC_YANDEX_MAPS_APIKEY;
       const script = document.createElement("script");
       script.id = "yandex-maps-script";
-      script.src = `https://api-maps.yandex.ru/2.1/?lang=ru_RU&apikey=${yandexMapsApiKey ?? ""}`;
+      script.src =
+        `https://api-maps.yandex.ru/2.1/?lang=ru_RU&apikey=${yandexMapsApiKey ?? ""}`;
       script.async = true;
       script.onload = initMap;
       document.body.appendChild(script);
@@ -526,15 +585,19 @@ function YandexMap() {
     const handleFullscreenChange = () => {
       const active = Boolean(document.fullscreenElement);
       setIsFullscreen(active);
-      if (active) setIsPseudoFullscreen(false);
+      if (active) {
+        setIsPseudoFullscreen(false);
+      }
 
       setTimeout(async () => {
         const mapInstance = mapInstanceRef.current;
         const ymaps = (window as any).ymaps;
         if (!mapInstance) return;
+
         if (mapInstance.container?.fitToViewport) {
           mapInstance.container.fitToViewport();
         }
+
         await fitMapToRussia(mapInstance, ymaps);
       }, 100);
     };
@@ -553,9 +616,11 @@ function YandexMap() {
       const mapInstance = mapInstanceRef.current;
       const ymaps = (window as any).ymaps;
       if (!mapInstance) return;
+
       if (mapInstance.container?.fitToViewport) {
         mapInstance.container.fitToViewport();
       }
+
       await fitMapToRussia(mapInstance, ymaps);
     }, 100);
 
@@ -621,81 +686,78 @@ function YandexMap() {
   );
 }
 
-function SectionHeading({
-  eyebrow,
-  title,
-  description,
-  center = false
-}: {
-  eyebrow: string;
-  title: string;
-  description?: string;
-  center?: boolean;
-}) {
-  return (
-    <div className={cn("max-w-3xl", center && "mx-auto text-center")}>
-      <p className="text-sm font-semibold uppercase tracking-[0.24em] text-mutedForeground">
-        {eyebrow}
-      </p>
-      <h2 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-        {title}
-      </h2>
-      {description ? (
-        <p className="mt-4 text-base leading-8 text-mutedForeground sm:text-lg">
-          {description}
-        </p>
-      ) : null}
-    </div>
-  );
-}
-
 export default function Home() {
   const headerRef = useRef<HTMLElement | null>(null);
   const heroRef = useRef<HTMLElement | null>(null);
+  const missionRef = useRef<HTMLDivElement | null>(null);
   const platformRef = useRef<HTMLElement | null>(null);
+  const presentationContentRef = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress: heroProgress } = useScroll({
     target: heroRef,
     offset: ["start end", "end start"]
+  });
+  const heroBgYRaw = useTransform(heroProgress, [0, 1], ["-24%", "24%"]);
+  const heroBgY = useSpring(heroBgYRaw, {
+    stiffness: 90,
+    damping: 24,
+    mass: 0.55
+  });
+  const { scrollYProgress: missionProgress } = useScroll({
+    target: missionRef,
+    offset: ["start end", "end start"]
+  });
+  const missionBgYRaw = useTransform(missionProgress, [0, 1], ["-60%", "60%"]);
+  const missionBgY = useSpring(missionBgYRaw, {
+    stiffness: 90,
+    damping: 26,
+    mass: 0.6
   });
   const { scrollYProgress: platformProgress } = useScroll({
     target: platformRef,
     offset: ["start end", "end start"]
   });
-  const heroBgY = useSpring(useTransform(heroProgress, [0, 1], ["-16%", "18%"]), {
-    stiffness: 90,
-    damping: 24,
-    mass: 0.55
-  });
-  const platformMainY = useSpring(useTransform(platformProgress, [0, 1], [48, -48]), {
-    stiffness: 90,
-    damping: 26,
-    mass: 0.45
-  });
-  const platformOverlayTopY = useSpring(useTransform(platformProgress, [0, 1], [72, -72]), {
-    stiffness: 90,
-    damping: 26,
-    mass: 0.45
-  });
-  const platformOverlayBottomY = useSpring(useTransform(platformProgress, [0, 1], [-60, 60]), {
-    stiffness: 90,
-    damping: 26,
-    mass: 0.45
-  });
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
-  const [menuOpen, setMenuOpen] = useState(false);
+  const platformMainYRaw = useTransform(platformProgress, [0, 1], [68, -68]);
+  const platformOverlayTopYRaw = useTransform(platformProgress, [0, 1], [96, -96]);
+  const platformOverlayTopXRaw = useTransform(platformProgress, [0, 1], [40, -40]);
+  const platformOverlayBottomYRaw = useTransform(platformProgress, [0, 1], [-76, 76]);
+  const platformOverlayBottomXRaw = useTransform(platformProgress, [0, 1], [-32, 32]);
+  const springParallax = { stiffness: 90, damping: 26, mass: 0.45 };
+  const platformMainY = useSpring(platformMainYRaw, springParallax);
+  const platformOverlayTopY = useSpring(platformOverlayTopYRaw, springParallax);
+  const platformOverlayTopX = useSpring(platformOverlayTopXRaw, springParallax);
+  const platformOverlayBottomY = useSpring(platformOverlayBottomYRaw, springParallax);
+  const platformOverlayBottomX = useSpring(platformOverlayBottomXRaw, springParallax);
+
+  const [audience, setAudience] = useState<"contractor" | "specialist">(
+    "contractor"
+  );
   const [formState, setFormState] = useState({
     name: "",
-    companyStatus: "",
-    region: "",
-    role: roleOptions[0],
-    contact: "",
-    message: "",
-    consent: false
+    email: "",
+    role: "contractor",
+    message: ""
   });
   const [company, setCompany] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [isPresentationOpen, setIsPresentationOpen] = useState(false);
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [presentationContentHeight, setPresentationContentHeight] = useState(0);
+
+  const preview = useMemo(() => audienceContent[audience], [audience]);
+  const activeSlide = platformPresentationSlides[activeSlideIndex];
+  const isFirstSlide = activeSlideIndex === 0;
+  const isLastSlide = activeSlideIndex === platformPresentationSlides.length - 1;
+  const ActiveSlideIcon = slideIconMap[activeSlide.id as keyof typeof slideIconMap];
+  const bulletColumnsClass =
+    activeSlide.layout === "split-list"
+      ? "mt-8 grid gap-x-10 gap-y-4 sm:grid-cols-2"
+      : activeSlide.layout === "compact-list"
+        ? "mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2"
+        : "mt-8 space-y-4";
 
   const setDocumentTheme = (nextTheme: "dark" | "light") => {
     if (typeof document === "undefined") return;
@@ -704,23 +766,14 @@ export default function Home() {
     root.classList.add(nextTheme);
   };
 
-  useEffect(() => {
-    const savedTheme =
-      typeof window !== "undefined" ? window.localStorage.getItem("icia-theme") : null;
-    if (savedTheme === "light" || savedTheme === "dark") {
-      setTheme(savedTheme);
-      setDocumentTheme(savedTheme);
-    } else {
-      setDocumentTheme("dark");
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    setDocumentTheme(nextTheme);
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem("icia-theme", nextTheme);
     }
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
+  };
 
   useEffect(() => {
     const handleContextMenu = (event: MouseEvent) => {
@@ -746,12 +799,82 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    const savedTheme =
+      typeof window !== "undefined"
+        ? window.localStorage.getItem("icia-theme")
+        : null;
+    if (savedTheme === "light" || savedTheme === "dark") {
+      setTheme(savedTheme);
+      setDocumentTheme(savedTheme);
+    } else {
+      setDocumentTheme(theme);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.body.style.overflow = menuOpen || isPresentationOpen ? "hidden" : "";
+  }, [isPresentationOpen, menuOpen]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !isPresentationOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsPresentationOpen(false);
+        return;
+      }
+      if (event.key === "ArrowRight") {
+        setActiveSlideIndex((prev) =>
+          Math.min(prev + 1, platformPresentationSlides.length - 1)
+        );
+      }
+      if (event.key === "ArrowLeft") {
+        setActiveSlideIndex((prev) => Math.max(prev - 1, 0));
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isPresentationOpen]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !isPresentationOpen) return;
+
+    const updatePresentationContentHeight = () => {
+      const nextHeight = presentationContentRef.current?.offsetHeight ?? 0;
+      setPresentationContentHeight(nextHeight);
+    };
+
+    updatePresentationContentHeight();
+
+    const animationFrame = window.requestAnimationFrame(updatePresentationContentHeight);
+    window.addEventListener("resize", updatePresentationContentHeight);
+
+    return () => {
+      window.cancelAnimationFrame(animationFrame);
+      window.removeEventListener("resize", updatePresentationContentHeight);
+    };
+  }, [activeSlideIndex, isPresentationOpen]);
+
+  useEffect(() => {
     if (typeof window === "undefined") return;
 
     const syncAnchorOffset = () => {
       const headerHeight = headerRef.current?.offsetHeight ?? 0;
-      document.documentElement.style.setProperty("--appbar-height", `${headerHeight}px`);
-      document.documentElement.style.setProperty("--anchor-offset", `${headerHeight + 12}px`);
+      const rootStyles = window.getComputedStyle(document.documentElement);
+      const anchorGap = Number.parseFloat(
+        rootStyles.getPropertyValue("--anchor-gap")
+      );
+      const topGap = Number.isFinite(anchorGap) ? anchorGap : 10;
+      document.documentElement.style.setProperty(
+        "--appbar-height",
+        `${headerHeight}px`
+      );
+      document.documentElement.style.setProperty(
+        "--anchor-offset",
+        `${topGap}px`
+      );
     };
 
     syncAnchorOffset();
@@ -778,7 +901,6 @@ export default function Home() {
       if (!destination) return;
 
       event.preventDefault();
-      setMenuOpen(false);
 
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const rootStyles = window.getComputedStyle(document.documentElement);
@@ -794,6 +916,7 @@ export default function Home() {
       const distance = targetTop - startTop;
       const duration = 700;
       const startTime = performance.now();
+
       const easeInOutCubic = (t: number) =>
         t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
@@ -812,26 +935,16 @@ export default function Home() {
     return () => document.removeEventListener("click", handleAnchorClick);
   }, []);
 
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    setDocumentTheme(nextTheme);
-    if (typeof window !== "undefined") {
-      window.localStorage.setItem("icia-theme", nextTheme);
-    }
-  };
-
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (isSubmitting) return;
-
     const nextErrors: Record<string, string> = {};
+
     if (!formState.name.trim()) nextErrors.name = "Введите имя";
-    if (!formState.companyStatus.trim()) nextErrors.companyStatus = "Укажите компанию или статус";
-    if (!formState.region.trim()) nextErrors.region = "Укажите регион";
-    if (!formState.contact.trim()) nextErrors.contact = "Укажите телефон или email";
-    if (!formState.message.trim()) nextErrors.message = "Добавьте комментарий";
-    if (!formState.consent) nextErrors.consent = "Нужно согласие на обработку данных";
+    if (!formState.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+      nextErrors.email = "Введите корректный email";
+    }
+    if (!formState.message.trim()) nextErrors.message = "Добавьте сообщение";
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
@@ -852,24 +965,15 @@ export default function Home() {
           const payload = await response.json();
           if (payload?.error) errorMessage = payload.error;
         } catch {
-          // Ignore invalid JSON.
+          // ignore invalid JSON
         }
         setErrors({ form: errorMessage });
         return;
       }
 
       setSubmitted(true);
-      setFormState({
-        name: "",
-        companyStatus: "",
-        region: "",
-        role: roleOptions[0],
-        contact: "",
-        message: "",
-        consent: false
-      });
+      setFormState({ name: "", email: "", role: "contractor", message: "" });
       setCompany("");
-      setErrors({});
     } catch {
       setErrors({ form: "Не удалось отправить сообщение. Попробуйте позже." });
     } finally {
@@ -880,29 +984,19 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <Head>
-        <title>
-          ICIA — ассоциация инсталляторов сотовой связи и операционная платформа для телеком-проектов
-        </title>
+        <title>ICIA — ассоциация инсталляторов связи</title>
         <meta
           name="description"
-          content="Профессиональная ассоциация организаций, проектировщиков, монтажников и инженеров в сфере строительства, модернизации и обслуживания объектов сотовой связи. Единые стандарты качества и безопасности, прозрачная приемка, поддержка сообщества и цифровая платформа WS ICIA для управления проектами, задачами, документами, оборудованием и фотоотчетами."
+          content="ICIA объединяет специалистов, подрядчиков и организации рынка связи. Ассоциация помогает развивать стандарты, подтверждать опыт, находить партнеров и работать в цифровой среде WS ICIA."
         />
-        <meta
-          property="og:title"
-          content="ICIA — ассоциация инсталляторов сотовой связи и операционная платформа для телеком-проектов"
-        />
+        <meta property="og:title" content="ICIA — ассоциация инсталляторов связи" />
         <meta
           property="og:description"
-          content="Профессиональная ассоциация организаций, проектировщиков, монтажников и инженеров. Единые стандарты качества и безопасности, прозрачная приемка и цифровая платформа WS ICIA."
+          content="Профессиональное сообщество для специалистов, подрядчиков и организаций, участвующих в строительстве, модернизации и обслуживании сетей связи."
         />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content="/hero-parallax.jpg" />
       </Head>
 
-      <header
-        ref={headerRef}
-        className="fixed inset-x-0 top-0 z-40 border-b border-[var(--appbar-border)] bg-[var(--appbar-bg)] shadow-[var(--appbar-shadow)] backdrop-blur"
-      >
+      <header ref={headerRef} className="fixed inset-x-0 top-0 z-40 border-b border-[var(--appbar-border)] bg-[var(--appbar-bg)] shadow-[var(--appbar-shadow)] backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
           <a href="/#hero" className="flex items-center" aria-label="На главный экран">
             <Image
@@ -917,31 +1011,44 @@ export default function Home() {
               priority
             />
           </a>
-
-          <nav className="hidden items-center gap-6 text-sm font-semibold text-[var(--appbar-text)]/80 min-[980px]:flex">
-            {navLinks.map((item) => (
-              <a key={item.href} href={item.href} className="transition hover:text-foreground">
-                {item.label}
-              </a>
-            ))}
+          <nav className="hidden items-center gap-6 text-sm font-semibold text-[var(--appbar-text)]/80 min-[900px]:flex">
+            <a href="/#about" className="transition hover:text-foreground">О ICIA</a>
+            <a href="/#mission" className="transition hover:text-foreground">МАНИФЕСТ</a>
+            <a href="/#platform" className="transition hover:text-foreground">WS ICIA</a>
+            <a href="/#geography" className="transition hover:text-foreground">ГЕОГРАФИЯ</a>
+            <a
+              href="https://ws.icia.pro/"
+              target="_blank"
+              rel="noreferrer"
+              className="transition hover:text-foreground"
+            >
+              ВОЙТИ
+            </a>
           </nav>
-
           <div className="flex items-center gap-3">
             <Button variant="ghost" onClick={toggleTheme} aria-label="Сменить тему">
-              {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {theme === "dark" ? (
+                <Sun className="h-4 w-4" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
             </Button>
-            <Button asChild variant="outline" className="hidden min-[980px]:inline-flex">
+            <Button asChild size="default" className="hidden min-[900px]:inline-flex">
               <a href="https://ws.icia.pro/" target="_blank" rel="noreferrer">
-                Войти в WS ICIA
+                Войти
               </a>
             </Button>
             <Button
               variant="ghost"
-              className="min-[980px]:hidden"
+              className="min-[900px]:hidden"
               aria-label="Открыть меню"
               onClick={() => setMenuOpen(true)}
             >
-              <Menu className="h-5 w-5" />
+              <span className="flex h-5 w-6 flex-col items-center justify-between">
+                <span className="h-[2px] w-full rounded-full bg-current" />
+                <span className="h-[2px] w-full rounded-full bg-current" />
+                <span className="h-[2px] w-full rounded-full bg-current" />
+              </span>
             </Button>
           </div>
         </div>
@@ -959,16 +1066,21 @@ export default function Home() {
               className="absolute inset-0 bg-black/30 backdrop-blur-[2px]"
               onClick={() => setMenuOpen(false)}
               aria-label="Закрыть меню"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
             />
             <motion.div
-              className="glass relative z-10 w-full max-w-sm rounded-2xl p-6"
+              className="glass relative w-full max-w-sm rounded-2xl p-6"
               initial={{ y: -20, opacity: 0, scale: 0.98 }}
               animate={{ y: 0, opacity: 1, scale: 1 }}
               exit={{ y: -10, opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
             >
               <div className="flex items-center justify-between">
-                <p className="text-sm uppercase tracking-[0.2em] text-mutedForeground">Меню</p>
+                <p className="text-sm uppercase tracking-[0.2em] text-mutedForeground">
+                  Меню
+                </p>
                 <Button
                   variant="ghost"
                   size="default"
@@ -979,19 +1091,28 @@ export default function Home() {
                 </Button>
               </div>
               <div className="mt-6 flex flex-col gap-4 text-base font-semibold text-foreground">
-                {navLinks.map((item) => (
-                  <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
-                    {item.label}
-                  </a>
-                ))}
-                <Link href="/manifesto" onClick={() => setMenuOpen(false)}>
-                  Манифест
-                </Link>
+                <a href="/#about" onClick={() => setMenuOpen(false)}>О ICIA</a>
+                <a href="/#mission" onClick={() => setMenuOpen(false)}>Манифест</a>
+                <a href="/#platform" onClick={() => setMenuOpen(false)}>WS ICIA</a>
+                <a href="/#geography" onClick={() => setMenuOpen(false)}>ГЕОГРАФИЯ</a>
+                <a
+                  href="https://ws.icia.pro/"
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Войти
+                </a>
               </div>
               <div className="mt-6">
                 <Button asChild size="lg" className="w-full">
-                  <a href="/#contact" onClick={() => setMenuOpen(false)}>
-                    Стать участником ICIA
+                  <a
+                    href="https://ws.icia.pro/"
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    Войти
                   </a>
                 </Button>
               </div>
@@ -1000,797 +1121,619 @@ export default function Home() {
         )}
       </AnimatePresence>
 
-      <main>
-        <motion.section
-          id="hero"
-          ref={heroRef}
-          className="relative overflow-hidden px-6 pb-24 pt-32 sm:pb-28 sm:pt-36"
-          initial="hidden"
-          animate="show"
+      <section
+        id="hero"
+        ref={heroRef}
+        className="relative isolate flex min-h-screen items-center overflow-hidden pt-28"
+      >
+        <div className="pointer-events-none absolute inset-0 -z-10">
+          <motion.div
+            className="absolute inset-x-0 -top-[16%] -bottom-[16%]"
+            style={{ y: heroBgY, willChange: "transform" }}
+          >
+            <div className="absolute inset-0">
+              <Image
+                src="/hero-parallax.jpg"
+                alt=""
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-center opacity-100"
+                draggable={false}
+                onContextMenu={preventImageContextMenu}
+                onDragStart={preventImageDragStart}
+              />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.62),rgba(2,6,23,0.32)_42%,rgba(2,6,23,0.72)),radial-gradient(circle_at_center,rgba(2,6,23,0.06),rgba(2,6,23,0.58)_72%),linear-gradient(90deg,rgba(2,6,23,0.38),transparent_28%,transparent_72%,rgba(2,6,23,0.38))]" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.18),transparent_46%)] dark:bg-[radial-gradient(circle_at_center,rgba(14,165,233,0.16),transparent_46%)]" />
+              <div className="absolute inset-0 bg-hero-radial opacity-36 dark:opacity-48" />
+            </div>
+          </motion.div>
+        </div>
+
+        <div className="relative z-10 flex min-h-[calc(100vh-7rem)] w-full items-center">
+          <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-center gap-10 px-6 text-center">
+            <motion.div
+              className="flex flex-col items-center gap-7 text-white"
+              initial="hidden"
+              animate="show"
+              variants={stagger}
+            >
+              <motion.p
+                className="text-sm font-bold uppercase tracking-[0.36em] text-white/90 drop-shadow-[0_8px_22px_rgba(0,0,0,0.38)] sm:text-base md:text-lg"
+                variants={fadeUp}
+              >
+                Ассоциация специалистов связи
+              </motion.p>
+              <motion.h1
+                className="hero-wordmark text-center text-[clamp(6.25rem,20vw,16rem)] font-bold uppercase leading-[0.76] text-white drop-shadow-[0_18px_50px_rgba(0,0,0,0.45)]"
+                variants={fadeUp}
+              ><span className="inline-block tracking-[0.12em] [margin-right:-0.12em]">ICIA</span>
+              </motion.h1>
+              <motion.p
+                className="max-w-2xl text-base font-medium leading-relaxed text-white/88 drop-shadow-[0_8px_24px_rgba(0,0,0,0.42)] sm:text-xl"
+                variants={fadeUp}
+              >
+                International Cellular Installers Association объединяет специалистов,
+                подрядчиков и организации, которые строят и обслуживают сети связи.
+              </motion.p>
+              <motion.div variants={fadeUp}>
+                <div className="flex flex-col items-center gap-3 sm:flex-row">
+                  <Button asChild size="xl">
+                    <a href="https://ws.icia.pro/" target="_blank" rel="noreferrer">
+                      Присоединиться к ICIA<ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </Button>
+                  <Button
+                    asChild
+                    size="xl"
+                    variant="ghost"
+                    className="text-white hover:bg-white/12 hover:text-white"
+                  >
+                    <a href="/#about">Узнать больше</a>
+                  </Button>
+                </div>
+                <p className="mt-4 text-sm font-medium uppercase tracking-[0.22em] text-white/65">
+                  Standards. Safety. Experience.
+                </p>
+              </motion.div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+      <motion.section
+        id="about"
+        className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-24 md:grid-cols-[1.1fr_0.9fr]"
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.25 }}
+        variants={stagger}
+      >
+        <motion.div className="space-y-6" variants={fadeUp}>
+          <p className="text-sm uppercase tracking-[0.2em] text-slate-600 dark:text-mutedForeground">
+            О проекте
+          </p>
+          <h2 className="text-3xl font-semibold leading-tight sm:text-4xl">
+            ICIA объединяет специалистов, которые строят и обслуживают сети связи.
+          </h2>
+          <div className="space-y-4 text-base sm:text-lg lg:text-xl text-mutedForeground">
+            <p>
+              Мы объединены вниманием к качеству работ, профессиональному росту,
+              честной репутации и понятным правилам взаимодействия на проектах.
+            </p>
+            <p>
+              Для ICIA важны не только сроки и документы, но и безопасность работ:
+              на объектах связи профессионализм начинается с ответственности за людей,
+              оборудование и результат.
+            </p>
+            <p>
+              Ассоциация помогает участникам развивать квалификацию,
+              работать по общим стандартам и находить надежных партнеров в отрасли.
+            </p>
+          </div>
+          <Button asChild size="lg">
+            <a href="/#mission">
+              Манифест ICIA
+            </a>
+          </Button>
+        </motion.div>
+        <motion.div className="space-y-4" variants={fadeUp}>
+          {[
+            {
+              title: "Сообщество",
+              text: "Специалисты, подрядчики, проектировщики, инженеры и заказчики в одном профессиональном круге."
+            },
+            {
+              title: "Стандарты",
+              text: "Единые подходы к качеству, отчетности, документации и приемке работ."
+            },
+            {
+              title: "Обучение",
+              text: "Профессиональные образовательные программы и поддержка начинающих и развивающихся специалистов."
+            },
+            {
+              title: "Репутация",
+              text: "Профиль, специализации и история выполненных задач помогают рынку видеть реальный опыт."
+            }
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="glass rounded-2xl p-5"
+            >
+              <p className="text-lg font-semibold">{item.title}</p>
+              <p className="mt-2 text-sm text-mutedForeground">{item.text}</p>
+            </div>
+          ))}
+        </motion.div>
+      </motion.section>
+      <motion.section
+        id="mission"
+        ref={missionRef}
+        className="relative flex min-h-[82vh] w-full items-center justify-center overflow-hidden py-24"
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.3 }}
+        variants={stagger}
+      >
+        <motion.div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            y: missionBgY,
+            backgroundImage: "url(/mission-bg.jpg)"
+          }}
+        />
+        <div className="absolute inset-0 bg-black/40" />
+        <motion.div
+            className="relative mx-auto w-full max-w-3xl rounded-2xl px-8 py-12 text-center glass bg-white/72 text-slate-950 dark:bg-white/3 dark:text-foreground"
+          style={{
+            backdropFilter: "blur(3px) saturate(165%)",
+            WebkitBackdropFilter: "blur(3px) saturate(165%)"
+          }}
+          variants={fadeUp}
+        >
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.16),transparent_65%)]" />
+          <p className="text-sm uppercase tracking-[0.2em] text-mutedForeground">
+            Манифест ICIA
+          </p>
+          <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">
+            Связь строят профессионалы. ICIA — ассоциация специалистов связи.
+          </h2>
+              <p className="mt-4 text-base text-slate-600 dark:text-mutedForeground">
+            Мы объединяем специалистов, подрядчиков и телеком-компании, которые хотят работать качественно и безопасно,
+            по понятным правилам, подтверждать опыт делом, развивать рынок связи и профессионально рости вместе с единомышленниками.
+          </p>
+          <ul className="mt-6 grid gap-3 text-left text-sm text-slate-700 dark:text-white/85 sm:grid-cols-3">
+            {[
+              "Больше доверия между участниками отрасли.",
+              "Больше порядка в работах и приемке.",
+              "Больше возможностей для сильных специалистов."
+            ].map((item) => (
+              <li
+                key={item}
+                className="rounded-2xl border border-slate-900/10 bg-white/45 px-4 py-3 shadow-sm dark:border-white/10 dark:bg-white/5"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Button asChild size="lg">
+              <a href="https://ws.icia.pro/" target="_blank" rel="noreferrer">
+                Присоединиться к ICIA
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="ghost">
+              <a href="/#platform">Что такое WS ICIA</a>
+            </Button>
+          </div>
+        </motion.div>
+      </motion.section>
+      <motion.section
+        id="geography"
+        className="mx-auto w-full max-w-6xl px-6 py-24"
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={stagger}
+      >
+        <motion.div className="space-y-6" variants={fadeUp}>
+          <p className="text-sm uppercase tracking-[0.2em] text-mutedForeground">
+            География участников ICIA
+          </p>
+          <h2 className="text-3xl font-semibold sm:text-4xl">
+            ICIA объединяет специалистов связи из разных регионов.
+          </h2>
+          <p className="text-mutedForeground">
+            Участники ассоциации могут находить партнеров, формировать команды, обмениваться опытом и вести проекты независимо от региона работы.
+          </p>
+        </motion.div>
+        <motion.div className="relative mt-10 -mx-6 sm:mx-0" variants={fadeUp}>
+          <YandexMap />
+        </motion.div>
+      </motion.section>
+      <motion.section
+        id="platform"
+        ref={platformRef}
+        className="mx-auto w-full max-w-6xl px-6 py-24"
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={stagger}
+      >
+        <motion.div className="flex flex-col gap-4" variants={fadeUp}>
+          <p className="text-sm uppercase tracking-[0.2em] text-mutedForeground">
+            WS ICIA
+          </p>
+          <h2 className="text-3xl font-semibold sm:text-4xl">
+            WS ICIA — рабочая платформа для проектов, задач и приемки
+          </h2>
+          <p className="max-w-4xl text-mutedForeground">
+            Платформа объединяет проекты, задачи, объекты, документы, фотоотчеты,
+            исполнителей, коммуникации и приемку результата в одном контуре.
+            Меньше хаоса в чатах, таблицах и папках — больше прозрачности по статусам,
+            ответственности, качеству и истории выполненных работ.
+          </p>
+        </motion.div>
+        <motion.div className="mt-8 grid gap-3 md:grid-cols-3" variants={stagger}>
+          {[
+            {
+              title: "Единый процесс",
+              text: "Проект, задача, объект, материалы, комментарии и результат связаны между собой."
+            },
+            {
+              title: "Контроль результата",
+              text: "Статусы, замечания, исправления и согласования фиксируются в рабочей истории."
+            },
+            {
+              title: "Подтвержденный опыт",
+              text: "Выполненные задачи помогают специалистам и командам показывать реальную практику."
+            }
+          ].map((item) => (
+            <motion.div
+              key={item.title}
+              className="rounded-2xl border border-black/5 bg-white/65 p-5 dark:border-white/10 dark:bg-white/5"
+              variants={fadeUp}
+            >
+              <p className="font-semibold">{item.title}</p>
+              <p className="mt-2 text-sm text-mutedForeground">{item.text}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+        <motion.div className="mt-8 flex justify-center" variants={fadeUp}>
+          <div className="flex w-full max-w-2xl items-stretch gap-2 rounded-[2rem] border border-black/5 bg-white/80 p-2 shadow-sm sm:items-center sm:gap-3 dark:border-white/10 dark:bg-white/5">
+            <Button
+              variant={audience === "contractor" ? "default" : "ghost"}
+              onClick={() => setAudience("contractor")}
+              className="h-auto min-w-0 flex-1 basis-0 whitespace-normal rounded-[1.5rem] px-4 py-3 text-center text-base leading-tight sm:text-lg"
+            >
+              Для организаций
+            </Button>
+            <Button
+              variant={audience === "specialist" ? "default" : "ghost"}
+              onClick={() => setAudience("specialist")}
+              className="h-auto min-w-0 flex-1 basis-0 whitespace-normal rounded-[1.5rem] px-4 py-3 text-center text-base leading-tight sm:text-lg"
+            >
+              Для исполнителей
+            </Button>
+          </div>
+        </motion.div>
+        <motion.div
+          className="mt-10 grid gap-8 lg:grid-cols-[1fr_1.1fr]"
           variants={stagger}
         >
           <motion.div
-            className="pointer-events-none absolute inset-0 opacity-35"
-            style={{ y: heroBgY, willChange: "transform" }}
+            className="glass rounded-2xl p-6"
+            variants={fadeUp}
           >
-            <Image
-              src="/hero-parallax.jpg"
-              alt=""
-              fill
-              className="object-cover"
-              priority
-              draggable={false}
-              onContextMenu={preventImageContextMenu}
-              onDragStart={preventImageDragStart}
-            />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.22),transparent_40%),linear-gradient(180deg,rgba(7,10,18,0.3),rgba(7,10,18,0.82))]" />
-          </motion.div>
-
-          <div className="relative mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-            <motion.div className="max-w-3xl" variants={fadeUp}>
-              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-sky-200/90">
-                Ассоциация. Стандарты. Рабочая среда.
-              </p>
-              <h1 className="mt-6 text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                ICIA — ассоциация инсталляторов сотовой связи
-              </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200 sm:text-xl">
-                Профессиональное сообщество организаций, проектировщиков, монтажников и инженеров,
-                работающих по единым стандартам качества, безопасности, отчетности и приемки.
-              </p>
-              <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300">
-                WS ICIA — цифровая операционная платформа ассоциации для управления проектами,
-                объектами, задачами, исполнителями, документами, оборудованием, фотоотчетами и приемкой.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button asChild size="xl">
-                  <a href="/#contact">
-                    Стать участником ICIA
-                    <ArrowUpRight className="h-4 w-4" />
+            <p className="text-lg font-semibold">{preview.title}</p>
+            <p className="mt-3 text-sm text-mutedForeground">
+              {preview.description}
+            </p>
+            <ul className="mt-6 space-y-3 text-sm text-mutedForeground">
+              {preview.bullets.map((bullet) => (
+                <li key={bullet} className="flex items-center gap-2">
+                  <ChevronRight className="h-4 w-4 text-primary" />
+                  {bullet}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              {audience === "contractor" ? (
+                <Button asChild size="lg">
+                  <a href="https://ws.icia.pro/" target="_blank" rel="noreferrer">
+                    Начать<ArrowUpRight className="h-4 w-4" />
                   </a>
                 </Button>
-                <Button asChild size="xl" variant="outline">
-                  <a href="/#pilot">Запросить пилот для организации</a>
-                </Button>
-              </div>
-              <div className="mt-4 flex flex-col gap-3 text-sm font-semibold text-slate-200 sm:flex-row sm:items-center">
-                <Link href="/manifesto" className="inline-flex items-center gap-2 hover:text-white">
-                  Читать манифест
-                  <ChevronRight className="h-4 w-4" />
-                </Link>
-                <a href="/#platform" className="inline-flex items-center gap-2 hover:text-white">
-                  Посмотреть возможности платформы
-                  <ChevronRight className="h-4 w-4" />
-                </a>
-              </div>
-            </motion.div>
-
-            <motion.div className="glass rounded-[28px] p-6 sm:p-8" variants={fadeUp}>
-              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-mutedForeground">
-                В центре концепции
-              </p>
-              <div className="mt-6 space-y-4">
-                {heroStats.map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-4"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" />
-                    <p className="text-sm leading-7 text-foreground">{item}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-6 rounded-2xl border border-sky-400/20 bg-sky-500/10 px-4 py-4 text-sm leading-7 text-slate-200">
-                ICIA не выглядит как обычный сервис. Сначала идет ассоциация и профессиональные правила
-                взаимодействия, затем рабочий инструмент WS ICIA, который помогает этим правилам следовать.
-              </div>
-            </motion.div>
-          </div>
-        </motion.section>
-
-        <motion.section
-          id="association"
-          className="mx-auto w-full max-w-6xl px-6 py-20"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp}>
-            <SectionHeading
-              eyebrow="Зачем нужна ICIA"
-              title="Рынку нужна общая профессиональная среда, а не еще один набор чатов и таблиц"
-              description="Работы на объектах сотовой связи часто распределены между региональными организациями, проектировщиками, монтажниками, инженерами, логистами и координаторами. Когда требования к отчетности и приемке меняются от проекта к проекту, а документы и фотоотчеты теряются в разрозненных каналах, страдают сроки, качество, безопасность и доверие между участниками."
-            />
-          </motion.div>
-
-          <motion.div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4" variants={stagger}>
-            {problems.map((item) => (
-              <motion.div
-                key={item}
-                className="glass rounded-3xl p-6"
-                variants={fadeUp}
-              >
-                <p className="text-lg font-semibold">{item}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.section>
-
-        <motion.section
-          id="about"
-          className="mx-auto w-full max-w-6xl px-6 py-20"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp}>
-            <SectionHeading
-              eyebrow="Что объединяет ICIA"
-              title="Четыре опоры ассоциации"
-              description="ICIA создается, чтобы объединить участников рынка вокруг единых стандартов, безопасных процессов и общей цифровой среды."
-            />
-          </motion.div>
-
-          <motion.div className="mt-12 grid gap-6 lg:grid-cols-2" variants={stagger}>
-            {pillars.map((item) => {
-              const Icon = item.icon;
-              return (
-                <motion.div key={item.title} className="glass rounded-[30px] p-7" variants={fadeUp}>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-primary">
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="mt-5 text-2xl font-semibold">{item.title}</h3>
-                  <p className="mt-4 text-base leading-8 text-mutedForeground">{item.text}</p>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        </motion.section>
-
-        <motion.section
-          id="audiences"
-          className="mx-auto w-full max-w-6xl px-6 py-20"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp}>
-            <SectionHeading
-              eyebrow="Для кого"
-              title="ICIA помогает и организациям, и исполнителям работать в более зрелой системе"
-            />
-          </motion.div>
-
-          <div className="mt-12 grid gap-8 xl:grid-cols-2">
-            <motion.div className="glass rounded-[32px] p-8" variants={fadeUp}>
-              <div className="flex items-center gap-3">
-                <BriefcaseBusiness className="h-6 w-6 text-primary" />
-                <h3 className="text-2xl font-semibold">Для региональных организаций</h3>
-              </div>
-              <p className="mt-5 text-base leading-8 text-mutedForeground">
-                Компании, ИП и малые подрядчики получают более зрелый и прозрачный процесс
-                управления проектами: от взаимодействия с заказчиками и логистики до назначения
-                проектировщиков, монтажников, приемки и закрытия замечаний.
-              </p>
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                {orgBenefits.map((item) => (
-                  <li key={item} className="flex items-start gap-3 rounded-2xl bg-black/5 px-4 py-3 dark:bg-white/5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                    <span className="text-sm leading-6">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8">
+              ) : (
                 <Button asChild size="lg">
-                  <a href="/#pilot">Запросить пилот для организации</a>
+                  <a href="https://ws.icia.pro/" target="_blank" rel="noreferrer">
+                    Войти<ArrowUpRight className="h-4 w-4" />
+                  </a>
                 </Button>
-              </div>
-            </motion.div>
-
-            <motion.div className="glass rounded-[32px] p-8" variants={fadeUp}>
-              <div className="flex items-center gap-3">
-                <Hammer className="h-6 w-6 text-primary" />
-                <h3 className="text-2xl font-semibold">Для исполнителей</h3>
-              </div>
-              <p className="mt-5 text-base leading-8 text-mutedForeground">
-                Проектировщики, монтажники, инженеры, бригады, ИП и самозанятые специалисты получают
-                понятные требования к задачам, прозрачную приемку и возможность накапливать
-                подтвержденный опыт внутри профессиональной среды.
-              </p>
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                {specialistBenefits.map((item) => (
-                  <li key={item} className="flex items-start gap-3 rounded-2xl bg-black/5 px-4 py-3 dark:bg-white/5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                    <span className="text-sm leading-6">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8">
-                <Button asChild size="lg">
-                  <a href="/#contact">Стать участником ICIA</a>
-                </Button>
-              </div>
-            </motion.div>
-          </div>
-        </motion.section>
-
-        <motion.section
-          id="manifesto-preview"
-          className="mx-auto w-full max-w-6xl px-6 py-20"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={stagger}
-        >
-          <motion.div className="glass rounded-[34px] p-8 sm:p-10" variants={fadeUp}>
-            <SectionHeading
-              eyebrow="Манифест ICIA"
-              title="Профессиональная среда для тех, кто работает на объектах сотовой связи"
-              description="ICIA объединяет организации и специалистов, которые строят, модернизируют и обслуживают объекты сотовой связи. Мы создаем профессиональное сообщество с едиными стандартами качества, безопасности, отчетности и приемки. В центре этой среды — цифровая платформа WS ICIA, где проекты, задачи, исполнители, документы, оборудование и фотоотчеты собираются в единый управляемый процесс."
-            />
-            <p className="mt-6 max-w-4xl text-base leading-8 text-mutedForeground">
-              ICIA — это не биржа случайных исполнителей и не инструмент демпинга. Это ассоциация
-              для тех, кто хочет работать по понятным правилам, подтверждать опыт делом, развивать
-              профессиональную репутацию и опираться на поддержку отраслевого сообщества.
-            </p>
-            <div className="mt-8">
-              <Button asChild size="lg">
-                <Link href="/manifesto">Читать манифест</Link>
-              </Button>
-            </div>
-          </motion.div>
-        </motion.section>
-
-        <motion.section
-          id="standards"
-          className="mx-auto w-full max-w-6xl px-6 py-20"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp}>
-            <SectionHeading
-              eyebrow="Стандарты ICIA"
-              title="Единые правила, которые делают работу понятнее, безопаснее и качественнее"
-              description="Стандарты ICIA помогают организациям и исполнителям снижать количество ошибок, повышать безопасность и укреплять доверие между всеми участниками проекта."
-            />
-          </motion.div>
-
-          <motion.div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3" variants={stagger}>
-            {standards.map((item) => (
-              <motion.div key={item} className="glass rounded-3xl p-6" variants={fadeUp}>
-                <div className="flex items-start gap-3">
-                  <ClipboardList className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                  <p className="text-base font-semibold leading-7">{item}</p>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          <motion.div className="mt-8 rounded-[28px] border border-amber-500/25 bg-amber-500/10 p-6 text-sm leading-7 text-mutedForeground" variants={fadeUp}>
-            Стандарты ICIA не заменяют обязательные требования законодательства, охраны труда,
-            договоров, государственных разрешений или СРО там, где они применимы. Они дополняют
-            эти требования и помогают участникам работать по единым правилам внутри ассоциации.
-          </motion.div>
-        </motion.section>
-
-        <motion.section
-          id="platform"
-          ref={platformRef}
-          className="mx-auto w-full max-w-6xl px-6 py-20"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp}>
-            <SectionHeading
-              eyebrow="WS ICIA"
-              title="Цифровое ядро ассоциации"
-              description="WS ICIA — это рабочая среда, где участники ассоциации управляют проектами, объектами, задачами, исполнителями, оборудованием, документами, фотоотчетами, замечаниями и приемкой."
-            />
-          </motion.div>
-
-          <div className="mt-12 grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-            <motion.div className="space-y-4" variants={fadeUp}>
-              {platformModules.map((item) => (
-                <div key={item} className="glass flex items-start gap-3 rounded-2xl px-5 py-4">
-                  <Network className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                  <p className="text-sm leading-7">{item}</p>
-                </div>
-              ))}
-              <p className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-sm leading-7 text-mutedForeground">
-                Платформа не заменяет профессиональное управление, а делает его прозрачным,
-                структурированным и масштабируемым.
-              </p>
-            </motion.div>
-
-            <motion.div className="relative min-h-[420px]" variants={fadeUp}>
-              <motion.div
-                className="glass absolute inset-x-8 top-8 overflow-hidden rounded-[30px] p-3 shadow-2xl"
-                style={{ y: platformMainY }}
-              >
-                <Image
-                  src="/mockups/contractor-desktop-main.png"
-                  alt="WS ICIA для организаций"
-                  width={1600}
-                  height={1000}
-                  className="h-auto w-full rounded-[22px] object-cover"
-                  draggable={false}
-                  onContextMenu={preventImageContextMenu}
-                  onDragStart={preventImageDragStart}
-                />
-              </motion.div>
-              <motion.div
-                className="glass absolute right-0 top-0 w-[42%] overflow-hidden rounded-[26px] p-2 shadow-2xl"
-                style={{ y: platformOverlayTopY }}
-              >
-                <Image
-                  src="/mockups/contractor-desktop-side-1.png"
-                  alt="Фотоотчеты и приемка"
-                  width={900}
-                  height={1100}
-                  className="h-auto w-full rounded-[18px] object-cover"
-                  draggable={false}
-                  onContextMenu={preventImageContextMenu}
-                  onDragStart={preventImageDragStart}
-                />
-              </motion.div>
-              <motion.div
-                className="glass absolute bottom-0 left-0 w-[36%] overflow-hidden rounded-[26px] p-2 shadow-2xl"
-                style={{ y: platformOverlayBottomY }}
-              >
-                <Image
-                  src="/mockups/specialist-mobile-main.png"
-                  alt="WS ICIA для исполнителей"
-                  width={700}
-                  height={1400}
-                  className="h-auto w-full rounded-[18px] object-cover"
-                  draggable={false}
-                  onContextMenu={preventImageContextMenu}
-                  onDragStart={preventImageDragStart}
-                />
-              </motion.div>
-            </motion.div>
-          </div>
-        </motion.section>
-
-        <motion.section
-          id="safety"
-          className="mx-auto w-full max-w-6xl px-6 py-20"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp}>
-            <SectionHeading
-              eyebrow="Безопасность работ"
-              title="Безопасность работ — не формальность, а часть профессионального процесса"
-              description="Работы на объектах связи требуют внимательного отношения к безопасности. ICIA развивает культуру, в которой безопасность встроена в постановку задачи, подготовку к работам, выполнение, фотофиксацию и приемку."
-            />
-          </motion.div>
-
-          <motion.div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3" variants={stagger}>
-            {safetyPoints.map((item) => (
-              <motion.div key={item} className="glass rounded-3xl p-6" variants={fadeUp}>
-                <div className="flex items-start gap-3">
-                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                  <p className="text-sm leading-7">{item}</p>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.section>
-
-        <motion.section
-          id="community"
-          className="mx-auto w-full max-w-6xl px-6 py-20"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp}>
-            <SectionHeading
-              eyebrow="Поддержка сообщества"
-              title="ICIA — это не только платформа и стандарты"
-              description="Это сообщество участников, которые могут обмениваться опытом, обсуждать типовые проблемы, формировать практические рекомендации, развивать квалификацию и поддерживать друг друга в сложных ситуациях."
-            />
-          </motion.div>
-
-          <motion.div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3" variants={stagger}>
-            {communityPoints.map((item) => (
-              <motion.div key={item} className="glass rounded-3xl p-6" variants={fadeUp}>
-                <div className="flex items-start gap-3">
-                  <Users2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                  <p className="text-sm leading-7">{item}</p>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.section>
-
-        <motion.section
-          id="geography"
-          className="mx-auto w-full max-w-6xl px-6 py-20"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp}>
-            <SectionHeading
-              eyebrow="География"
-              title="Пилотное сообщество формируется в разных регионах"
-              description="ICIA объединяет участников рынка сотовой инфраструктуры из разных регионов. Карта показывает текущую географию подключений и помогает наглядно показать, что ассоциация растет как распределенная профессиональная сеть."
-            />
-          </motion.div>
-          <motion.div className="mt-10" variants={fadeUp}>
-            <YandexMap />
-          </motion.div>
-        </motion.section>
-
-        <motion.section
-          id="join"
-          className="mx-auto w-full max-w-6xl px-6 py-20"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp}>
-            <SectionHeading
-              eyebrow="Как присоединиться"
-              title="Понятный путь для организаций и специалистов"
-            />
-          </motion.div>
-
-          <motion.div className="mt-12 grid gap-4 lg:grid-cols-2" variants={stagger}>
-            {joinSteps.map((item, index) => (
-              <motion.div key={item} className="glass rounded-3xl p-6" variants={fadeUp}>
-                <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-sm font-semibold text-primary">
-                    {index + 1}
-                  </div>
-                  <p className="text-base leading-7">{item}</p>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-          <motion.div className="mt-8" variants={fadeUp}>
-            <Button asChild size="lg">
-              <a href="/#contact">Стать участником ICIA</a>
-            </Button>
-          </motion.div>
-        </motion.section>
-
-        <motion.section
-          id="pilot"
-          className="mx-auto w-full max-w-6xl px-6 py-20"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={stagger}
-        >
-          <motion.div className="glass rounded-[34px] p-8 sm:p-10" variants={fadeUp}>
-            <SectionHeading
-              eyebrow="Пилотная программа"
-              title="Первые участники помогают собрать рабочие стандарты отрасли"
-              description="Мы ищем организации и специалистов, которые хотят вместе сформировать практические правила работы и протестировать платформу WS ICIA на реальных проектах. Пилотный формат подходит тем, кто уже работает в сфере строительства, модернизации или обслуживания объектов сотовой связи и хочет упорядочить процессы, повысить прозрачность приемки и стать частью профессионального сообщества."
-            />
-            <div className="mt-8">
-              <Button asChild size="lg">
-                <a href="/#contact">Подать заявку на пилот</a>
-              </Button>
-            </div>
-          </motion.div>
-        </motion.section>
-
-        <motion.section
-          id="pricing"
-          className="mx-auto w-full max-w-6xl px-6 py-20"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp}>
-            <SectionHeading
-              eyebrow="Тарифы"
-              title="Доступ к инструментам WS ICIA подбирается под роль и масштаб работы"
-              description="Участие в ассоциации и использование платформы могут отличаться для организаций, исполнителей и пилотных участников. Для первых участников пилотной программы могут действовать специальные условия."
-            />
-          </motion.div>
-
-          <motion.div className="mt-12 grid gap-6 xl:grid-cols-4" variants={stagger}>
-            {pricingPlans.map((plan) => (
-              <motion.div key={plan.title} className="glass rounded-[30px] p-6" variants={fadeUp}>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-mutedForeground">
-                  {plan.title}
-                </p>
-                <h3 className="mt-4 text-2xl font-semibold">{plan.title}</h3>
-                <p className="mt-3 min-h-[84px] text-sm leading-7 text-mutedForeground">
-                  {plan.description}
-                </p>
-                <ul className="mt-5 space-y-3">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                      <span className="text-sm leading-6">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.section>
-
-        <motion.section
-          id="final-cta"
-          className="mx-auto w-full max-w-6xl px-6 py-20"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={stagger}
-        >
-          <motion.div className="glass rounded-[36px] p-8 sm:p-10" variants={fadeUp}>
-            <SectionHeading
-              eyebrow="Присоединение"
-              title="Присоединяйтесь к формированию профессионального стандарта отрасли"
-              description="ICIA открыта для организаций, проектировщиков, монтажников, инженеров и специалистов, которые хотят работать по понятным правилам, развивать качество и безопасность работ, подтверждать опыт и быть частью профессионального сообщества."
-            />
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg">
-                <a href="/#contact">Стать участником ICIA</a>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <a href="/#pilot">Запросить пилот</a>
-              </Button>
+              )}
               <Button asChild size="lg" variant="ghost">
-                <Link href="/manifesto">Читать манифест</Link>
+                <a href="/#contact">Задать вопрос</a>
               </Button>
             </div>
-          </motion.div>
-        </motion.section>
 
-        <motion.section
-          id="contact"
-          className="mx-auto w-full max-w-6xl px-6 py-20"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={stagger}
+          </motion.div>
+          <motion.div
+            className="relative flex items-center justify-center"
+            variants={fadeUp}
+          >
+            <AnimatePresence mode="wait">
+              {audience === "contractor" ? (
+                <motion.div
+                  key="contractor-mockup"
+                  className="w-full max-w-[560px]"
+                  initial="hidden"
+                  animate="show"
+                  exit={{ opacity: 0, x: 24, transition: { duration: 0.2 } }}
+                  variants={mockupContainer}
+                  style={{ y: platformMainY }}
+                >
+                  <div className="rounded-[1.6rem] border border-slate-900/60 bg-slate-950 p-3 shadow-[0_20px_50px_rgba(15,23,42,0.3)]">
+                    <div className="rounded-[0.95rem] bg-slate-800 px-4 pb-3 pt-2">
+                      <div className="mb-2 flex items-center gap-1.5">
+                        <span className="h-2.5 w-2.5 rounded-full bg-rose-400/70" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-amber-300/70" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+                      </div>
+                      <div className="relative overflow-hidden rounded-[0.8rem] border border-slate-700/80">
+                        <img
+                          src={mockupScreens.contractor.main}
+                          alt="Скриншот интерфейса подрядчика"
+                          className="h-full w-full object-cover"
+                          draggable={false}
+                          onContextMenu={preventImageContextMenu}
+                          onDragStart={preventImageDragStart}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <motion.div
+                    className="absolute -right-10 top-4 w-56 overflow-hidden rounded-xl border border-slate-300/60 bg-white/95 p-1.5 shadow-lg md:w-60 lg:w-64 dark:border-slate-700/80 dark:bg-slate-900/90"
+                    variants={mockupItem}
+                    style={{ y: platformOverlayTopY, x: platformOverlayTopX }}
+                  >
+                    <img
+                      src={mockupScreens.contractor.overlays[0]}
+                      alt="Дополнительный скриншот подрядчика 1"
+                      className={contractorOverlayImageClass}
+                      draggable={false}
+                      onContextMenu={preventImageContextMenu}
+                      onDragStart={preventImageDragStart}
+                    />
+                  </motion.div>
+                  <motion.div
+                    className="absolute -bottom-10 right-6 w-60 overflow-hidden rounded-xl border border-slate-300/60 bg-white/95 p-1.5 shadow-lg md:w-64 lg:w-72 dark:border-slate-700/80 dark:bg-slate-900/90"
+                    variants={mockupItem}
+                    style={{ y: platformOverlayBottomY, x: platformOverlayBottomX }}
+                  >
+                    <img
+                      src={mockupScreens.contractor.overlays[1]}
+                      alt="Дополнительный скриншот подрядчика 2"
+                      className={contractorOverlayImageClass}
+                      draggable={false}
+                      onContextMenu={preventImageContextMenu}
+                      onDragStart={preventImageDragStart}
+                    />
+                  </motion.div>
+                  <motion.div
+                    className="mx-auto h-3 w-[86%] rounded-b-[2rem] bg-slate-300/80 shadow-inner dark:bg-slate-700/90"
+                    variants={mockupItem}
+                  />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="specialist-mockup"
+                  className="w-full max-w-[340px]"
+                  initial="hidden"
+                  animate="show"
+                  exit={{ opacity: 0, x: 24, transition: { duration: 0.2 } }}
+                  variants={mockupContainer}
+                  style={{ y: platformMainY }}
+                >
+                  <div className="rounded-[2.2rem] border border-slate-900/60 bg-slate-900 p-2 shadow-[0_24px_50px_rgba(15,23,42,0.35)]">
+                    <div className="overflow-hidden rounded-[1.8rem] bg-slate-950 p-2">
+                      <div className="mx-auto mb-2 h-1.5 w-16 rounded-full bg-slate-700" />
+                      <div className="overflow-hidden rounded-[1.45rem] border border-slate-800/80">
+                        <img
+                          src={mockupScreens.specialist.main}
+                          alt="Скриншот интерфейса исполнителя"
+                          className="h-full w-full object-cover"
+                          draggable={false}
+                          onContextMenu={preventImageContextMenu}
+                          onDragStart={preventImageDragStart}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <motion.div
+                    className="absolute -right-12 top-12 w-44 overflow-hidden rounded-xl border border-slate-300/60 bg-white/95 p-1.5 shadow-lg dark:border-slate-700/80 dark:bg-slate-900/90"
+                    variants={mockupItem}
+                    style={{ y: platformOverlayTopY, x: platformOverlayTopX }}
+                  >
+                    <img
+                      src={mockupScreens.specialist.overlays[0]}
+                      alt="Дополнительный скриншот исполнителя 1"
+                      className="w-full rounded-lg object-cover"
+                      draggable={false}
+                      onContextMenu={preventImageContextMenu}
+                      onDragStart={preventImageDragStart}
+                    />
+                  </motion.div>
+                  <motion.div
+                    className="absolute -bottom-9 -left-12 w-48 overflow-hidden rounded-xl border border-slate-300/60 bg-white/95 p-1.5 shadow-lg dark:border-slate-700/80 dark:bg-slate-900/90"
+                    variants={mockupItem}
+                    style={{ y: platformOverlayBottomY, x: platformOverlayBottomX }}
+                  >
+                    <img
+                      src={mockupScreens.specialist.overlays[1]}
+                      alt="Дополнительный скриншот исполнителя 2"
+                      className="w-full rounded-lg object-cover"
+                      draggable={false}
+                      onContextMenu={preventImageContextMenu}
+                      onDragStart={preventImageDragStart}
+                    />
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        </motion.div>
+      </motion.section>
+
+      <motion.section
+        id="contact"
+        className="mx-auto w-full max-w-5xl px-6 py-24"
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={stagger}
+      >
+        <motion.div className="text-center" variants={fadeUp}>
+          <p className="text-sm uppercase tracking-[0.2em] text-mutedForeground">
+            Регистрация в WS ICIA
+          </p>
+          <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">
+            Начните работу на платформе
+          </h2>
+          <p className="mt-3 text-mutedForeground">
+            Зарегистрируйтесь в WS ICIA, чтобы создавать профиль, подключать команду,
+            вести проекты и работать с задачами в единой цифровой среде.
+          </p>
+          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Button asChild size="lg">
+              <a href="https://ws.icia.pro/" target="_blank" rel="noreferrer">
+                Присоединиться к ассоциации
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="ghost">
+              <a href="/#contact-form">Задать вопрос</a>
+            </Button>
+          </div>
+          <p className="mt-4 text-sm text-mutedForeground">
+            Для специалистов, подрядчиков, проектировщиков и организаций связи.
+          </p>
+        </motion.div>
+
+        <motion.form
+          id="contact-form"
+          onSubmit={handleSubmit}
+          className="glass mt-10 grid gap-6 rounded-2xl p-8"
+          variants={fadeUp}
         >
-          <motion.div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]" variants={fadeUp}>
-            <div>
-              <SectionHeading
-                eyebrow="Заявка"
-                title="Стать участником ICIA или запросить пилотное подключение"
-                description="Заполните форму, чтобы обсудить участие в ассоциации, подключение организации или пилотное использование WS ICIA."
+          <div className="sr-only" style={{ position: "absolute", left: "-9999px" }} aria-hidden="true">
+            <Label htmlFor="company">Компания</Label>
+            <Input
+              id="company"
+              name="company"
+              value={company}
+              onChange={(event) => setCompany(event.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </div>
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="space-y-2">
+              <Label htmlFor="name">Имя</Label>
+              <Input
+                id="name"
+                value={formState.name}
+                onChange={(event) =>
+                  setFormState((prev) => ({ ...prev, name: event.target.value }))
+                }
+                placeholder="Иван Петров"
               />
-              <div className="mt-8 space-y-4">
-                <div className="glass rounded-2xl p-5">
-                  <div className="flex items-start gap-3">
-                    <MapPinned className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                    <p className="text-sm leading-7">
-                      Для организаций: разберем текущий процесс, состав работ, требования к приемке и
-                      формат пилотного запуска.
-                    </p>
-                  </div>
-                </div>
-                <div className="glass rounded-2xl p-5">
-                  <div className="flex items-start gap-3">
-                    <Users2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                    <p className="text-sm leading-7">
-                      Для специалистов: определим роль, формат участия, требования к профилю и шаги
-                      первичной верификации.
-                    </p>
-                  </div>
-                </div>
-              </div>
+              {errors.name && (
+                <p className="text-xs text-red-300">{errors.name}</p>
+              )}
             </div>
-
-            <motion.form
-              id="join-form"
-              onSubmit={handleSubmit}
-              className="glass grid gap-5 rounded-[32px] p-8"
-              variants={fadeUp}
-            >
-              <div
-                className="sr-only"
-                style={{ position: "absolute", left: "-9999px" }}
-                aria-hidden="true"
-              >
-                <Label htmlFor="company">Компания</Label>
-                <Input
-                  id="company"
-                  name="company"
-                  value={company}
-                  onChange={(event) => setCompany(event.target.value)}
-                  tabIndex={-1}
-                  autoComplete="off"
-                />
-              </div>
-
-              <div className="grid gap-5 md:grid-cols-2">
-                <div className="space-y-2">
-                  <Label htmlFor="name">Имя</Label>
-                  <Input
-                    id="name"
-                    value={formState.name}
-                    onChange={(event) =>
-                      setFormState((prev) => ({ ...prev, name: event.target.value }))
-                    }
-                    placeholder="Иван Петров"
-                  />
-                  {errors.name ? <p className="text-xs text-red-300">{errors.name}</p> : null}
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="companyStatus">Компания / статус</Label>
-                  <Input
-                    id="companyStatus"
-                    value={formState.companyStatus}
-                    onChange={(event) =>
-                      setFormState((prev) => ({ ...prev, companyStatus: event.target.value }))
-                    }
-                    placeholder="ООО, ИП, самозанятый, бригада"
-                  />
-                  {errors.companyStatus ? (
-                    <p className="text-xs text-red-300">{errors.companyStatus}</p>
-                  ) : null}
-                </div>
-              </div>
-
-              <div className="grid gap-5 md:grid-cols-2">
-                <div className="space-y-2">
-                  <Label htmlFor="region">Регион</Label>
-                  <Input
-                    id="region"
-                    value={formState.region}
-                    onChange={(event) =>
-                      setFormState((prev) => ({ ...prev, region: event.target.value }))
-                    }
-                    placeholder="Иркутская область"
-                  />
-                  {errors.region ? <p className="text-xs text-red-300">{errors.region}</p> : null}
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="contactValue">Телефон или email</Label>
-                  <Input
-                    id="contactValue"
-                    value={formState.contact}
-                    onChange={(event) =>
-                      setFormState((prev) => ({ ...prev, contact: event.target.value }))
-                    }
-                    placeholder="+7 900 000-00-00 или name@company.ru"
-                  />
-                  {errors.contact ? <p className="text-xs text-red-300">{errors.contact}</p> : null}
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="role">Роль</Label>
-                <select
-                  id="role"
-                  value={formState.role}
-                  onChange={(event) =>
-                    setFormState((prev) => ({ ...prev, role: event.target.value }))
-                  }
-                  className="flex h-11 w-full rounded-2xl border border-border bg-white/60 px-4 text-sm text-foreground outline-none transition focus-visible:ring-2 focus-visible:ring-ring dark:bg-transparent"
-                >
-                  {roleOptions.map((role) => (
-                    <option key={role} value={role} className="text-slate-900">
-                      {role}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="message">Комментарий</Label>
-                <Textarea
-                  id="message"
-                  value={formState.message}
-                  onChange={(event) =>
-                    setFormState((prev) => ({ ...prev, message: event.target.value }))
-                  }
-                  placeholder="Расскажите о вашей роли, задачах или интересе к пилоту"
-                />
-                {errors.message ? <p className="text-xs text-red-300">{errors.message}</p> : null}
-              </div>
-
-              <label className="flex items-start gap-3 text-sm leading-6 text-mutedForeground">
-                <input
-                  type="checkbox"
-                  checked={formState.consent}
-                  onChange={(event) =>
-                    setFormState((prev) => ({ ...prev, consent: event.target.checked }))
-                  }
-                  className="mt-1 h-4 w-4 rounded border border-border"
-                />
-                <span>Согласен на обработку данных для связи по заявке.</span>
-              </label>
-              {errors.consent ? <p className="text-xs text-red-300">{errors.consent}</p> : null}
-
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Button type="submit" size="lg" disabled={isSubmitting}>
-                  {isSubmitting ? "Отправка..." : "Стать участником ICIA"}
-                </Button>
-                <Button
-                  type="button"
-                  size="lg"
-                  variant="outline"
-                  onClick={() =>
-                    setFormState((prev) => ({
-                      ...prev,
-                      message:
-                        prev.message || "Интересует пилотное подключение организации к WS ICIA."
-                    }))
-                  }
-                >
-                  Запросить пилот для организации
-                </Button>
-              </div>
-
-              {errors.form ? <p className="text-sm text-red-300">{errors.form}</p> : null}
-              {submitted ? (
-                <Alert className="border-primary/40">
-                  <AlertTitle>Спасибо.</AlertTitle>
-                  <AlertDescription>
-                    Заявка получена. Команда ICIA свяжется с вами для обсуждения участия или
-                    пилотного подключения.
-                  </AlertDescription>
-                </Alert>
-              ) : null}
-            </motion.form>
-          </motion.div>
-        </motion.section>
-      </main>
+            <div className="space-y-2">
+              <Label htmlFor="email">Email</Label>
+              <Input
+                id="email"
+                type="email"
+                value={formState.email}
+                onChange={(event) =>
+                  setFormState((prev) => ({ ...prev, email: event.target.value }))
+                }
+                placeholder="name@company.ru"
+              />
+              {errors.email && (
+                <p className="text-xs text-red-300">{errors.email}</p>
+              )}
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="message">Сообщение</Label>
+            <Textarea
+              id="message"
+              value={formState.message}
+              onChange={(event) =>
+                setFormState((prev) => ({ ...prev, message: event.target.value }))
+              }
+              placeholder="Коротко опишите запрос"
+            />
+            {errors.message && (
+              <p className="text-xs text-red-300">{errors.message}</p>
+            )}
+          </div>
+          <Button type="submit" size="lg" disabled={isSubmitting}>
+            {isSubmitting ? "Отправка..." : "Отправить"}
+          </Button>
+          {errors.form && (
+            <p className="text-sm text-red-300">{errors.form}</p>
+          )}
+          {submitted && (
+            <Alert className="border-primary/40">
+              <AlertTitle>Спасибо!</AlertTitle>
+              <AlertDescription>
+                Сообщение отправлено. Мы свяжемся с вами в ближайшее время.
+              </AlertDescription>
+            </Alert>
+          )}
+        </motion.form>
+      </motion.section>
 
       <footer className="border-t border-black/5 bg-white/70 dark:border-white/10 dark:bg-[#0b1224]">
-        <div className="mx-auto grid w-full max-w-6xl gap-8 px-6 py-12 lg:grid-cols-[1.15fr_0.85fr_0.85fr]">
-          <div className="space-y-4">
-            <p className="text-sm uppercase tracking-[0.2em] text-mutedForeground">ICIA</p>
-            <p className="text-sm leading-7 text-mutedForeground">
-              Профессиональная ассоциация участников рынка строительства, модернизации и
-              обслуживания объектов сотовой связи.
+        <div className="mx-auto grid w-full max-w-6xl gap-8 px-6 py-12 md:grid-cols-[1.2fr_1fr_1fr]">
+          <div className="space-y-3">
+            <a href="/#hero" className="inline-flex items-center" aria-label="На главный экран">
+              <Image
+                src={theme === "dark" ? "/logo/logo-light.png" : "/logo/logo-dark.png"}
+                alt="ICIA"
+                width={132}
+                height={36}
+                className="h-9 w-auto"
+                draggable={false}
+                onContextMenu={preventImageContextMenu}
+                onDragStart={preventImageDragStart}
+              />
+            </a>
+            <p className="text-mutedForeground">
+              ICIA — International Cellular Installers Association
             </p>
-            <p className="text-xs leading-6 text-mutedForeground">
-              ICIA не заменяет обязательные требования законодательства, договорные обязательства,
-              государственные разрешения, СРО-допуски, требования охраны труда или иные обязательные
-              процедуры там, где они применимы. Ассоциация развивает профессиональные стандарты
-              взаимодействия и цифровые инструменты для участников отрасли.
+            <p className="text-xs text-mutedForeground">
+              Политика конфиденциальности / 152-ФЗ
             </p>
           </div>
-
           <div className="space-y-2 text-sm text-mutedForeground">
-            <p className="text-xs uppercase tracking-[0.2em]">Навигация</p>
-            {navLinks.map((item) => (
-              <a key={item.href} href={item.href} className="block hover:text-foreground">
-                {item.label}
-              </a>
-            ))}
-            <Link href="/manifesto" className="block hover:text-foreground">
-              Манифест
-            </Link>
-            <a href="/#pricing" className="block hover:text-foreground">
-              Тарифы
+            <p className="text-xs uppercase tracking-[0.2em]">Меню</p>
+            <a href="/#about" className="block hover:text-foreground">О ICIA</a>
+            <a href="/#mission" className="block hover:text-foreground">Манифест</a>
+            <a href="/#platform" className="block hover:text-foreground">WS ICIA</a>
+            <a
+              href="https://ws.icia.pro/"
+              target="_blank"
+              rel="noreferrer"
+              className="block hover:text-foreground"
+            >
+              Войти
             </a>
           </div>
-
-          <div className="space-y-4 text-sm text-mutedForeground">
-            <p className="text-xs uppercase tracking-[0.2em]">Контакты и ссылки</p>
-            <a href="/#contact" className="block hover:text-foreground">
-              Подать заявку
-            </a>
-            <a href="https://ws.icia.pro/" target="_blank" rel="noreferrer" className="block hover:text-foreground">
-              Войти в WS ICIA
-            </a>
+          <div className="space-y-3 text-sm text-mutedForeground">
+            <p className="text-xs uppercase tracking-[0.2em]">Присоединяйтесь</p>
             <div className="flex items-center gap-3">
               <Tooltip title="Телеграм" arrow placement="top">
                 <a
@@ -1801,6 +1744,24 @@ export default function Home() {
                   aria-label="Телеграм"
                 >
                   <TelegramIcon sx={{ fontSize: 35 }} />
+                </a>
+              </Tooltip>
+              <Tooltip title="YouTube" arrow placement="top">
+                <a
+                  href="#"
+                  className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/5 transition hover:text-foreground"
+                  aria-label="YouTube"
+                >
+                  <YouTubeIcon sx={{ fontSize: 35 }} />
+                </a>
+              </Tooltip>
+              <Tooltip title="LinkedIn" arrow placement="top">
+                <a
+                  href="#"
+                  className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/5 transition hover:text-foreground"
+                  aria-label="LinkedIn"
+                >
+                  <LinkedInIcon sx={{ fontSize: 35 }} />
                 </a>
               </Tooltip>
             </div>
