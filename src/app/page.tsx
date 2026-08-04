@@ -956,7 +956,7 @@ export default function Home() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formState, company })
+        body: JSON.stringify({ ...formState, company, locale: "ru" })
       });
 
       if (!response.ok) {
@@ -1023,6 +1023,9 @@ export default function Home() {
               className="transition hover:text-foreground"
             >
               ВОЙТИ
+            </a>
+            <a href="/en" className="rounded-full border border-current/20 px-3 py-1 text-xs transition hover:text-foreground">
+              EN
             </a>
           </nav>
           <div className="flex items-center gap-3">
@@ -1095,6 +1098,7 @@ export default function Home() {
                 <a href="/#mission" onClick={() => setMenuOpen(false)}>Манифест</a>
                 <a href="/#platform" onClick={() => setMenuOpen(false)}>WS ICIA</a>
                 <a href="/#geography" onClick={() => setMenuOpen(false)}>ГЕОГРАФИЯ</a>
+                <a href="/en" onClick={() => setMenuOpen(false)}>English version</a>
                 <a
                   href="https://ws.icia.pro/"
                   target="_blank"
@@ -1723,6 +1727,7 @@ export default function Home() {
             <a href="/#about" className="block hover:text-foreground">О ICIA</a>
             <a href="/#mission" className="block hover:text-foreground">Манифест</a>
             <a href="/#platform" className="block hover:text-foreground">WS ICIA</a>
+            <a href="/en" className="block hover:text-foreground">English version</a>
             <a
               href="https://ws.icia.pro/"
               target="_blank"

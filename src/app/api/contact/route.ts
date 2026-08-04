@@ -2,17 +2,19 @@ import nodemailer from "nodemailer";
 
 import { ensureServerEnv, requiredServerEnv } from "@/lib/server-env";
 
-export const runtime = "nodejs"; // важно, чтобы не пыталось в edge
+export const runtime = "nodejs";
 
 type Payload = {
   name: string;
+  email?: string;
   companyStatus?: string;
   region?: string;
   role: string;
-  contact: string;
+  contact?: string;
   message: string;
   consent?: boolean;
   company?: string;
+  locale?: string;
 };
 
 type RateEntry = { count: number; resetAt: number };
@@ -45,6 +47,8 @@ function isRateLimited(ip: string) {
 }
 
 export async function POST(req: Request) {
+  let sendFailedMessage = "Ошибка отправки. Попробуйте позже.";
+
   try {
     ensureServerEnv();
 
@@ -63,33 +67,85 @@ export async function POST(req: Request) {
       return Response.json({ error: "Некорректные данные" }, { status: 400 });
     }
 
+    const isRu = body.locale !== "en";
+    const messages = isRu
+      ? {
+          rateLimit: "Слишком много запросов. Попробуйте позже.",
+          invalidData: "Некорректные данные",
+          name: "Введите имя",
+          companyStatus: "Укажите компанию или статус",
+          region: "Укажите регион",
+          contact: "Укажите телефон или email",
+          message: "Добавьте комментарий",
+          consent: "Нужно согласие на обработку данных",
+          longMessage: "Сообщение слишком длинное",
+          sendFailed: "Ошибка отправки. Попробуйте позже.",
+          fallbackRegion: "Не указан",
+          roleNotSpecified: "роль не указана",
+          subjectPrefix: "Заявка с сайта ICIA",
+          nameLabel: "Имя",
+          companyStatusLabel: "Компания / статус",
+          regionLabel: "Регион",
+          roleLabel: "Роль",
+          contactLabel: "Контакт",
+          consentLabel: "Согласие на обработку данных",
+          yes: "Да",
+          no: "Нет",
+          commentLabel: "Комментарий"
+        }
+      : {
+          rateLimit: "Too many requests. Please try again later.",
+          invalidData: "Invalid data",
+          name: "Enter your name",
+          companyStatus: "Specify your company or status",
+          region: "Specify your region",
+          contact: "Specify a phone number or email",
+          message: "Add a comment",
+          consent: "Consent to data processing is required",
+          longMessage: "Message is too long",
+          sendFailed: "Sending failed. Please try again later.",
+          fallbackRegion: "Not specified",
+          roleNotSpecified: "role not specified",
+          subjectPrefix: "ICIA website request",
+          nameLabel: "Name",
+          companyStatusLabel: "Company / status",
+          regionLabel: "Region",
+          roleLabel: "Role",
+          contactLabel: "Contact",
+          consentLabel: "Data processing consent",
+          yes: "Yes",
+          no: "No",
+          commentLabel: "Comment"
+        };
+    sendFailedMessage = messages.sendFailed;
+
     if (body.company) {
       return new Response(JSON.stringify({ ok: true }), { status: 200 });
     }
 
     const name = (body.name ?? "").trim();
-    const companyStatus = (body.companyStatus ?? "").trim();
-    const region = (body.region ?? "").trim();
+    const companyStatus = (body.companyStatus ?? body.role ?? "").trim();
+    const region = (body.region ?? messages.fallbackRegion).trim();
     const role = (body.role ?? "").trim();
-    const contact = (body.contact ?? "").trim();
+    const contact = (body.contact ?? body.email ?? "").trim();
     const message = (body.message ?? "").trim();
-    const consent = Boolean(body.consent);
+    const consent = body.consent ?? true;
     const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
 
-    if (!name) return Response.json({ error: "Введите имя" }, { status: 400 });
+    if (!name) return Response.json({ error: messages.name }, { status: 400 });
     if (!companyStatus) {
-      return Response.json({ error: "Укажите компанию или статус" }, { status: 400 });
+      return Response.json({ error: messages.companyStatus }, { status: 400 });
     }
-    if (!region) return Response.json({ error: "Укажите регион" }, { status: 400 });
+    if (!region) return Response.json({ error: messages.region }, { status: 400 });
     if (!contact) {
-      return Response.json({ error: "Укажите телефон или email" }, { status: 400 });
+      return Response.json({ error: messages.contact }, { status: 400 });
     }
-    if (!message) return Response.json({ error: "Добавьте комментарий" }, { status: 400 });
+    if (!message) return Response.json({ error: messages.message }, { status: 400 });
     if (!consent) {
-      return Response.json({ error: "Нужно согласие на обработку данных" }, { status: 400 });
+      return Response.json({ error: messages.consent }, { status: 400 });
     }
     if (message.length > 4000) {
-      return Response.json({ error: "Сообщение слишком длинное" }, { status: 400 });
+      return Response.json({ error: messages.longMessage }, { status: 400 });
     }
 
     const host = requiredServerEnv("CONTACT_EMAIL_HOST");
@@ -107,17 +163,17 @@ export async function POST(req: Request) {
       auth: { user, pass }
     });
 
-    const subject = `Заявка с сайта ICIA — ${name} (${role || "роль не указана"})`;
+    const subject = `${messages.subjectPrefix} - ${name} (${role || messages.roleNotSpecified})`;
 
     const text = [
-      `Имя: ${name}`,
-      `Компания / статус: ${companyStatus || "-"}`,
-      `Регион: ${region || "-"}`,
-      `Роль: ${role || "-"}`,
-      `Контакт: ${contact || "-"}`,
-      `Согласие на обработку данных: ${consent ? "Да" : "Нет"}`,
+      `${messages.nameLabel}: ${name}`,
+      `${messages.companyStatusLabel}: ${companyStatus || "-"}`,
+      `${messages.regionLabel}: ${region || "-"}`,
+      `${messages.roleLabel}: ${role || "-"}`,
+      `${messages.contactLabel}: ${contact || "-"}`,
+      `${messages.consentLabel}: ${consent ? messages.yes : messages.no}`,
       "",
-      "Комментарий:",
+      `${messages.commentLabel}:`,
       message
     ].join("\n");
 
@@ -132,6 +188,6 @@ export async function POST(req: Request) {
     return Response.json({ ok: true });
   } catch (error) {
     console.error("Contact form submission failed", error);
-    return Response.json({ error: "Ошибка отправки. Попробуйте позже." }, { status: 500 });
+    return Response.json({ error: sendFailedMessage }, { status: 500 });
   }
 }

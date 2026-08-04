@@ -64,7 +64,7 @@ export default function ManifestoPage() {
               <a href="/#contact">Стать участником ICIA</a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href="/#pilot">Запросить пилот для организации</a>
+              <a href="/#contact">Запросить пилот для организации</a>
             </Button>
           </div>
         </section>
@@ -81,17 +81,23 @@ export default function ManifestoPage() {
           </div>
           <div className="space-y-2 text-sm text-mutedForeground">
             <p className="text-xs uppercase tracking-[0.2em]">Навигация</p>
-            <Link href="/#association" className="block hover:text-foreground">
-              Ассоциация
+            <Link href="/#about" className="block hover:text-foreground">
+              О ICIA
             </Link>
-            <Link href="/#standards" className="block hover:text-foreground">
-              Стандарты
+            <Link href="/#mission" className="block hover:text-foreground">
+              Манифест
             </Link>
             <Link href="/#platform" className="block hover:text-foreground">
               Платформа
             </Link>
+            <Link href="/#geography" className="block hover:text-foreground">
+              География
+            </Link>
             <Link href="/#contact" className="block hover:text-foreground">
               Контакты
+            </Link>
+            <Link href="/en/manifesto" className="block hover:text-foreground">
+              English version
             </Link>
           </div>
           <div className="space-y-2 text-sm text-mutedForeground">

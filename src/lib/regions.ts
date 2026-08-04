@@ -92,6 +92,92 @@ const NUMERIC_REGION_DATA: ReadonlyArray<RegionOption> = [
 ] as const;
 
 const REGION_MAP = new Map(NUMERIC_REGION_DATA.map((item) => [item.code, item]));
+const REGION_LABELS_EN_BY_CODE = new Map<string, string>([
+  ["01", "Republic of Adygea"],
+  ["02", "Republic of Bashkortostan"],
+  ["03", "Republic of Buryatia"],
+  ["04", "Altai Republic"],
+  ["05", "Republic of Dagestan"],
+  ["06", "Republic of Ingushetia"],
+  ["07", "Kabardino-Balkarian Republic"],
+  ["08", "Republic of Kalmykia"],
+  ["09", "Karachay-Cherkess Republic"],
+  ["10", "Republic of Karelia"],
+  ["11", "Komi Republic"],
+  ["12", "Mari El Republic"],
+  ["13", "Republic of Mordovia"],
+  ["14", "Sakha Republic (Yakutia)"],
+  ["15", "Republic of North Ossetia - Alania"],
+  ["16", "Republic of Tatarstan"],
+  ["17", "Tuva Republic"],
+  ["18", "Udmurt Republic"],
+  ["19", "Republic of Khakassia"],
+  ["20", "Chechen Republic"],
+  ["21", "Chuvash Republic"],
+  ["22", "Altai Krai"],
+  ["23", "Krasnodar Krai"],
+  ["24", "Krasnoyarsk Krai"],
+  ["25", "Primorsky Krai"],
+  ["26", "Stavropol Krai"],
+  ["27", "Khabarovsk Krai"],
+  ["28", "Amur Oblast"],
+  ["29", "Arkhangelsk Oblast"],
+  ["30", "Astrakhan Oblast"],
+  ["31", "Belgorod Oblast"],
+  ["32", "Bryansk Oblast"],
+  ["33", "Vladimir Oblast"],
+  ["34", "Volgograd Oblast"],
+  ["35", "Vologda Oblast"],
+  ["36", "Voronezh Oblast"],
+  ["37", "Ivanovo Oblast"],
+  ["38", "Irkutsk Oblast"],
+  ["39", "Kaliningrad Oblast"],
+  ["40", "Kaluga Oblast"],
+  ["41", "Kamchatka Krai"],
+  ["42", "Kemerovo Oblast"],
+  ["43", "Kirov Oblast"],
+  ["44", "Kostroma Oblast"],
+  ["45", "Kurgan Oblast"],
+  ["46", "Kursk Oblast"],
+  ["47", "Leningrad Oblast"],
+  ["48", "Lipetsk Oblast"],
+  ["49", "Magadan Oblast"],
+  ["50", "Moscow Oblast"],
+  ["51", "Murmansk Oblast"],
+  ["52", "Nizhny Novgorod Oblast"],
+  ["53", "Novgorod Oblast"],
+  ["54", "Novosibirsk Oblast"],
+  ["55", "Omsk Oblast"],
+  ["56", "Orenburg Oblast"],
+  ["57", "Oryol Oblast"],
+  ["58", "Penza Oblast"],
+  ["59", "Perm Krai"],
+  ["60", "Pskov Oblast"],
+  ["61", "Rostov Oblast"],
+  ["62", "Ryazan Oblast"],
+  ["63", "Samara Oblast"],
+  ["64", "Saratov Oblast"],
+  ["65", "Sakhalin Oblast"],
+  ["66", "Sverdlovsk Oblast"],
+  ["67", "Smolensk Oblast"],
+  ["68", "Tambov Oblast"],
+  ["69", "Tver Oblast"],
+  ["70", "Tomsk Oblast"],
+  ["71", "Tula Oblast"],
+  ["72", "Tyumen Oblast"],
+  ["73", "Ulyanovsk Oblast"],
+  ["74", "Chelyabinsk Oblast"],
+  ["75", "Zabaykalsky Krai"],
+  ["76", "Yaroslavl Oblast"],
+  ["77", "Moscow"],
+  ["78", "Saint Petersburg"],
+  ["79", "Jewish Autonomous Oblast"],
+  ["83", "Nenets Autonomous Okrug"],
+  ["86", "Khanty-Mansi Autonomous Okrug - Yugra"],
+  ["87", "Chukotka Autonomous Okrug"],
+  ["89", "Yamalo-Nenets Autonomous Okrug"],
+  ["99", "Other territories, including Baikonur"]
+]);
 const REGION_COORDS_BY_CODE = new Map<string, RegionCoords>([
   ["01", [44.6098, 40.1006]], // Майкоп
   ["02", [54.7388, 55.9721]], // Уфа
@@ -204,6 +290,12 @@ export const getRegionLabelByCode = (code: unknown): string | null => {
   const normalized = normalizeRegionCode(code);
   if (!normalized) return null;
   return REGION_MAP.get(normalized)?.label ?? null;
+};
+
+export const getRegionLabelEnByCode = (code: unknown): string | null => {
+  const normalized = normalizeRegionCode(code);
+  if (!normalized) return null;
+  return REGION_LABELS_EN_BY_CODE.get(normalized) ?? null;
 };
 
 export const getRegionCoordsByCode = (code: unknown): RegionCoords | null => {
